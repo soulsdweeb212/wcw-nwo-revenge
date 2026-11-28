@@ -815,6 +815,7 @@ python3 tools/port_calls.py                                   # every call rated
 python3 tools/port_calls.py --tsv /tmp/calls.tsv --externs /tmp/externs.tsv   # every flagged call; the extern table
 python3 tools/port_calls.py --allow FILE                      # FILE lists calls that wait for a later step
 python3 tools/port_calls.py --only src/main/func_8000BDD0.c   # report only the calls made in the files named
+python3 tools/port_calls.py --tables > port/call_tables.txt   # the tables of function addresses, for a machine with no ROM
 ```
 
 All the files go after one `--only`: a second `--only` replaces the first.
@@ -822,8 +823,8 @@ All the files go after one `--only`: a second `--only` replaces the first.
 It needs clang. It writes nothing but the files named with `--tsv` and `--externs`, which must lie outside the
 decompilation. Its exit status is 0 when no call is rated crash or wrong value apart from those the allow file lists,
 1 when one is, and 2 when it cannot run: no clang, no file set, an incomplete file set (below), a file clang gives no
-syntax tree for, a reported file whose N64 view clang gives no syntax tree for, a malformed allow file, or a fault in
-the tool itself. `--quiet` prints the summary only, `--decomp DIR` checks the decompilation in DIR (a copy, for
+syntax tree for, a reported file whose N64 view clang gives no syntax tree for, a malformed allow file,
+`port/call_tables.txt` missing or out of date (below), or a fault in the tool itself. `--quiet` prints the summary only, `--decomp DIR` checks the decompilation in DIR (a copy, for
 example) instead of the one the script sits in, and `--clang` and `--jobs` choose the clang to run and how many files
 it reads at a time.
 
@@ -832,6 +833,20 @@ docs/TESTING.md, "The call check"): `game_calls` checks the files that build com
 crash or wrong value, and `game_calls_detects_crash` runs it with `--decomp` on a small stand-in decompilation in
 Turnbuckle Dive's `tests/calls/`, in which the call that crashed the Windows build is left as it was, and passes when
 the tool rates it a crash. Turnbuckle Dive's release workflow runs it before it builds either file.
+
+Two calls pick the function they call from a table of function addresses in overlay 2's data (step 3 below):
+`D_800E2FF0` holds 134 functions, and `D_800E3660`, through which `runCpuAi` runs the behaviour it picks for a CPU
+wrestler, 58.
+That data comes from the ROM: the first run of `build.py` extracts it to `assets/`. So `port/call_tables.txt` keeps the
+functions each table holds, so that the tool can check those calls where there is no ROM (CI, releases). Where the
+data is there, the tool reads the tables from it and stops when the list says otherwise. Where it is not, the tool
+reads the list, and stops when one of its names is no longer in `build.json`. The summary says which it read. The
+file holds only names of the decompilation's labels and functions. After renaming one of those functions or tables,
+write it again and commit it with the change:
+
+```
+python3 tools/port_calls.py --tables > port/call_tables.txt
+```
 
 ### How it works
 
@@ -845,7 +860,10 @@ the tool rates it a crash. Turnbuckle Dive's release workflow runs it before it 
    the caller's own file first, then the global function of that name, then a function's other name (an
    `__attribute__((alias))`, or a name that `build.json`'s `symbols` puts at a function's address, such as
    `func_800E2400` for `tryStartBarricadeSearch`). A call through a table of function addresses in overlay 2's data,
-   such as `D_800E3660`, reaches every function the table holds, and each is rated against the type the call uses.
+   such as `D_800E3660`, reaches every function the table holds, and each is rated against the type the call uses. A
+   table is a `build.json` symbol in that data whose 32-bit words, up to the next symbol, include addresses where
+   functions start; the tool reads them from the ROM's data, or from `port/call_tables.txt` where that is missing
+   (above).
 4. For every argument it works out where the caller puts it and where the definition reads it, on the N64 (the first
    four argument words in `$a0` to `$a3`, an 8-byte value starting on an even word, and the first two arguments in
    `$f12` and `$f14` instead when they are floats and only floats come before them) and on the PC (integers and

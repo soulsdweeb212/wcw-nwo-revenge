@@ -34,7 +34,10 @@ How it works
    first, then the global function of that name, then a function's other name: an __attribute__((alias)), or a name
    that build.json's "symbols" puts at a function's address (the N64 link resolves those through build/game.ld). A
    call through a table of function addresses in overlay 2's data (D_800E3660[i]()) reaches every function the table
-   holds, and each is rated against the type the call uses.
+   holds, and each is rated against the type the call uses. The tables lie in the ROM's data, which build.py's first
+   run extracts; port/call_tables.txt keeps the functions each one holds for a machine with no ROM (CI, releases).
+   Where the data is there, the tool reads the tables from it and stops when the list says otherwise; where it is not,
+   the tool reads the list, and stops when a name in it is no longer in build.json. --tables prints the list.
 4. For each argument it works out, on both machines, which register or stack slot the caller writes and which one the
    definition reads, and it compares the integer widths and the result. Each difference becomes a finding with a class
    and an effect (CLASSES and EFFECTS below). A call's effect is that of its worst finding.
@@ -67,11 +70,16 @@ Usage, from source/ (Python 3.8 or later with only its standard library, and cla
     python3 tools/port_calls.py --files-from LIST           the file set from LIST (one path per line)
     python3 tools/port_calls.py --only src/main/func_8000BDD0.c    report only the calls made in these files
                                                             (all after one --only; a second --only replaces the first)
+    python3 tools/port_calls.py --tables > port/call_tables.txt
+                                                            the tables of function addresses and the functions each
+                                                            holds, for a machine with no ROM (needs the ROM's data,
+                                                            not clang; it checks no calls)
 It writes nothing but the --tsv and --externs files, which must lie outside the decompilation.
 
 Exit status: 0 when no call is rated crash or wrong value, apart from those the --allow file lists; 1 when one is; 2
 when it cannot run (no clang, no file set, an incomplete file set, a file clang gives no syntax tree for, a malformed
-allow file, a fault in this tool, a reported file whose N64 view clang gives no syntax tree for).
+allow file, a fault in this tool, a reported file whose N64 view clang gives no syntax tree for, port/call_tables.txt
+missing or out of date).
 """
 from __future__ import annotations
 
@@ -1001,12 +1009,19 @@ def low_bits_use(chain: list, size: int) -> str | None:
 # ---------------------------------------------------------------------------------------------------------------------
 # The decompilation's files: which C files to read, which functions are SDK code, and the functions' other names.
 # ---------------------------------------------------------------------------------------------------------------------
+# The tables of function addresses in overlay 2's data, kept for a machine with no ROM (Decomp._tables), and how to
+# write the list again.
+TABLE_LIST = "port/call_tables.txt"
+TABLE_REFRESH = f"python3 tools/port_calls.py --tables > {TABLE_LIST}"
+TABLE_STALE = f"On a machine with the ROM's data, write it again with {TABLE_REFRESH}, and commit it"
+
+
 class Decomp:
     """What the checker reads from the decompilation besides the C: build.json's functions and their other names, the
     code the port replaces (Nintendo SDK code and game files), and the tables of function addresses in overlay 2's
     data."""
 
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, compare_tables: bool = True):
         self.root = root
         for need in ("build.json", "src", "include", "docs/sdk_functions.md"):
             if not (root / need).exists():
@@ -1021,8 +1036,9 @@ class Decomp:
         for f in self.build["functions"]:
             self.at_address[f["vram"]].append(f["name"])
             self.function_file[f["name"]] = f.get("c") or f"src/{f['seg']}/{f['name']}.c"
-        self.tables: dict = {}
         self.sdk_files, self.replaced_files = self._replaced()
+        # table -> the functions it holds; where they were read: "rom", "list", or None (overlay 2 has no ROM data)
+        self.tables, self.table_source = self._tables(compare_tables)
 
     def definition_files(self) -> list:
         """The C files of the main program and of overlay 2: every function the set can call is defined in one."""
@@ -1051,36 +1067,110 @@ class Decomp:
 
     def table_members(self, label: str) -> list:
         """The functions whose start addresses stand in the data of `label`, when it is a table of function addresses
-        in overlay 2's data (D_800E3660): every 32-bit word from the label up to the next build.json symbol that is
-        the address where a function of main or overlay 2 starts. [] for any other name."""
-        if label not in self.tables:
-            self.tables[label] = self._read_table(label)
-        return self.tables[label]
+        in overlay 2's data (D_800E3660); [] for any other name."""
+        return self.tables.get(label, [])
 
-    def _read_table(self, label: str) -> list:
-        addr = self.symbols.get(label)
-        if addr is None:
-            return []
+    def _tables(self, compare: bool) -> tuple:
+        """({table: [the functions it holds]}, "rom" or "list", or None when overlay 2 has no data from the ROM).
+
+        A table of function addresses is a build.json symbol in overlay 2's data from the ROM (a "raw" segment, which
+        build.py's first run extracts to assets/) whose words name functions: every 32-bit word from the label up to
+        the next symbol that is the address where a function of main or overlay 2 starts. Where that data has been
+        extracted, the tables are read from it, and port/call_tables.txt, which keeps them for a machine with no ROM,
+        must say the same (compare is False for --tables, which prints the list). Where it has not, the tables are
+        read from the list, whose names must all still be in build.json."""
+        segments = [s for s in self.build["segments"]
+                    if s.get("kind") == "raw" and s.get("overlay") == 2 and s.get("incbin")]
+        if not segments:
+            return {}, None
         overlay = {s["name"]: s.get("overlay") for s in self.build["segments"]}
-        starts = {}
+        starts = {}                                                # address -> the function that starts there
         for f in self.build["functions"]:
             if overlay.get(f["seg"]) in (None, 2) and f["seg"] != "entry":
                 starts.setdefault(f["vram"], f["name"])
-        for s in self.build["segments"]:
-            if s.get("kind") != "raw" or s.get("overlay") != 2 or not s.get("incbin"):
+        ranges = [(s["vram"], s["vram"] + s["end"] - s["start"]) for s in segments]
+        missing = [s["incbin"] for s in segments if not (self.root / s["incbin"]).is_file()]
+        if missing and not compare:         # --tables, which reads only the data, stops (run says why)
+            return {}, "list"
+        listed, lines = self._table_list() if compare else (None, {})
+        if missing and listed is None:
+            raise Failure(f"{self.root / missing[0]}: not found, and {TABLE_LIST}, which keeps the tables of function "
+                          "addresses in that data for a machine with no ROM, is missing too (build.py's first run "
+                          f"extracts the data from your ROM; there, {TABLE_REFRESH} writes the list)")
+        if missing:
+            if not listed:                  # emptied, as a failed "--tables > port/call_tables.txt" leaves it
+                raise Failure(f"{TABLE_LIST} names no tables, so the list is out of date. {TABLE_STALE}")
+            functions = set(starts.values())
+            for label, names in listed.items():
+                addr = self.symbols.get(label)
+                if addr is None or not any(lo <= addr < hi for lo, hi in ranges):
+                    raise Failure(f"{TABLE_LIST}:{lines[label]}: {label} is not a label in overlay 2's data in "
+                                  f"build.json, so the list is out of date. {TABLE_STALE}")
+                for name in names:
+                    if name not in functions:
+                        raise Failure(f"{TABLE_LIST}: {name} (in {label}) is not a function of the main program or "
+                                      f"of overlay 2 in build.json, so the list is out of date. {TABLE_STALE}")
+            return listed, "list"
+        found = {}
+        addresses = sorted(set(self.symbols.values()))
+        for s, (base, end) in zip(segments, ranges):
+            blob = (self.root / s["incbin"]).read_bytes()
+            for label, addr in self.symbols.items():
+                if base <= addr < end:
+                    i = bisect.bisect_right(addresses, addr)       # the next symbol after the label ends its data
+                    stop = min(addresses[i], end) if i < len(addresses) else end
+                    first = addr + (base - addr) % 4
+                    words = [struct.unpack_from(">I", blob, a - base)[0] for a in range(first, stop - 3, 4)]
+                    names = sorted({starts[w] for w in words if w in starts})
+                    if names:
+                        found[label] = names
+        if compare and listed is None:
+            raise Failure(f"{TABLE_LIST} is missing: it keeps the tables of function addresses in overlay 2's data "
+                          f"for a machine with no ROM (CI, releases). Write it with {TABLE_REFRESH}, in {self.root}, "
+                          "and commit it")
+        if compare and found != listed:
+            diff = []
+            for label in sorted(set(found) | set(listed), key=lambda n: (self.symbols.get(n, 0), n)):
+                have, said = set(found.get(label, ())), set(listed.get(label, ()))
+                if label not in found:
+                    diff.append(f"    {label}: the list names it, but its data holds no function's address")
+                elif label not in listed:
+                    diff.append(f"    {label}: holds {plural(len(have), 'function')}, but the list does not name it")
+                else:
+                    diff += [f"    {label}: holds {n}, which the list does not name" for n in sorted(have - said)]
+                    diff += [f"    {label}: the list names {n}, which it does not hold" for n in sorted(said - have)]
+            raise Failure(f"{TABLE_LIST} is out of date: the ROM's data ({', '.join(s['incbin'] for s in segments)}) "
+                          "says otherwise:\n" + "\n".join(diff[:20]) + ("\n    ..." if len(diff) > 20 else "")
+                          + f"\nWrite it again with {TABLE_REFRESH}, in {self.root}, and commit it with the change")
+        return found, "rom"
+
+    def _table_list(self) -> tuple:
+        """port/call_tables.txt as ({table: [functions]}, {table: its first line}), or (None, {}) when it is missing."""
+        path = self.root / TABLE_LIST
+        if not path.is_file():
+            return None, {}
+        tables, lines = defaultdict(set), {}
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            s = line.strip()
+            if not s or s.startswith("#"):
                 continue
-            path = self.root / s["incbin"]
-            base, end = s["vram"], s["vram"] + s["end"] - s["start"]
-            if base <= addr < end:
-                if not path.is_file():
-                    raise Failure(f"{path}: not found, and {label}'s table of function addresses lies in it "
-                                  "(build.py's first run extracts it from your ROM)")
-                blob = path.read_bytes()
-                stop = min([a for a in self.symbols.values() if addr < a < end] + [end])
-                first = addr + (base - addr) % 4
-                words = [struct.unpack_from(">I", blob, a - base)[0] for a in range(first, stop - 3, 4)]
-                return sorted({starts[w] for w in words if w in starts})
-        return []
+            fields = s.split()
+            if len(fields) != 2:
+                raise Failure(f"{TABLE_LIST}:{n}: expected a table and a function, separated by a tab")
+            tables[fields[0]].add(fields[1])
+            lines.setdefault(fields[0], n)
+        return {label: sorted(names) for label, names in tables.items()}, lines
+
+    def table_list_text(self) -> str:
+        """port/call_tables.txt as --tables prints it: a comment, then one table and one function per line."""
+        out = ["# The tables of function addresses in overlay 2's data and the functions each holds, one table and one",
+               "# function per line. tools/port_calls.py reads the tables from the ROM's data where build.py has",
+               "# extracted it, and stops when this list says otherwise; on a machine with no ROM (CI, releases) it",
+               "# reads this list. It holds only names of the decompilation's labels and functions. Written by",
+               f"# {TABLE_REFRESH}"]
+        for label in sorted(self.tables, key=lambda n: (self.symbols[n], n)):
+            out += [f"{label}\t{name}" for name in self.tables[label]]
+        return "\n".join(out) + "\n"
 
 
 def port_choices(root: Path) -> dict:
@@ -1365,6 +1455,9 @@ def main() -> int:
     ap.add_argument("--clang", default="clang", help="the clang to run (default: %(default)s)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1,
                     help="clang processes at a time (default: %(default)s)")
+    ap.add_argument("--tables", action="store_true",
+                    help=f"print the tables of function addresses in overlay 2's data and the functions each holds, "
+                         f"as {TABLE_LIST} keeps them, and check no calls (needs the ROM's data, not clang)")
     a = ap.parse_args()
     try:
         return run(a)
@@ -1381,6 +1474,15 @@ def main() -> int:
 
 def run(a) -> int:
     root = a.decomp.resolve()
+    if a.tables:
+        decomp = Decomp(root, compare_tables=False)
+        if decomp.table_source == "list":
+            raise Failure("--tables reads the tables from the ROM's data, which is not extracted here (build.py's "
+                          "first run extracts it from your ROM)")
+        if decomp.table_source is None:
+            raise Failure(f"--tables: {root / 'build.json'} names no data of overlay 2 from the ROM, so no tables")
+        sys.stdout.write(decomp.table_list_text())
+        return 0
     for option, path in (("--tsv", a.tsv), ("--externs", a.externs)):
         if path is not None and (path.resolve() == root or root in path.resolve().parents):
             raise Failure(f"{option} {path}: the file must lie outside the decompilation {root}")
@@ -1448,6 +1550,11 @@ def run(a) -> int:
     print(f"  {len(rows)} calls flagged (a call through a table once for each function it reaches): "
           + ", ".join(f"{e} {by_effect[e]}" for e in EFFECTS))
     print("\n".join(summary_table(rows)))
+    if decomp.table_source:
+        print(f"  tables of function addresses in overlay 2's data: {len(decomp.tables)}, holding "
+              f"{plural(sum(map(len, decomp.tables.values())), 'function')}, read "
+              + ("from the ROM's data, which " + TABLE_LIST + " agrees with" if decomp.table_source == "rom"
+                 else "from " + TABLE_LIST + ", since the ROM's data is not extracted here"))
     if nodef:
         print("  functions with no C definition (port.h helpers, port functions): "
               + ", ".join(f"{name} {n}" for name, n in nodef))
