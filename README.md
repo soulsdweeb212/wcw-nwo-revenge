@@ -7,7 +7,7 @@ exactly the original code. The Nintendo SDK code linked into the main program (l
 libmus, the KMC GCC runtime) carries its SDK names, functions and data: [docs/sdk_functions.md](docs/sdk_functions.md) lists the 380
 functions and 103 globals and how each was identified. The overlays contain no SDK code; they call main's.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
-<!-- Working with this project's owner: read notes/MasterIndex.md first and keep it updated (local only, gitignored). -->
+<!-- Working with this project's owner: read notes/MasterIndexRevenge.md first and keep it updated (local only, gitignored). -->
 
 ## Requirements
 
