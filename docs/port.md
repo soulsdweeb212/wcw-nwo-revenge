@@ -827,6 +827,12 @@ the tool itself. `--quiet` prints the summary only, `--decomp DIR` checks the de
 example) instead of the one the script sits in, and `--clang` and `--jobs` choose the clang to run and how many files
 it reads at a time.
 
+Turnbuckle Dive's tests run it in every build that compiles the game's code, where clang is found (its
+docs/TESTING.md, "The call check"): `game_calls` checks the files that build compiles and fails on any call rated
+crash or wrong value, and `game_calls_detects_crash` runs it with `--decomp` on a small stand-in decompilation in
+Turnbuckle Dive's `tests/calls/`, in which the call that crashed the Windows build is left as it was, and passes when
+the tool rates it a crash. Turnbuckle Dive's release workflow runs it before it builds either file.
+
 ### How it works
 
 1. It takes the file set from `tools/port_filelist.py --set match`. `--files-from LIST` gives the set as a list of
