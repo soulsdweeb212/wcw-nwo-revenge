@@ -2754,8 +2754,7 @@ D_800E7B58	800E7B58	ovl1.bss	block	0xf	-
 D_800E7B67	800E7B67	ovl1.bss	block	0x1	-
 D_800E7B68	800E7B68	ovl1.bss	block	0x80	-
 D_800E7BE8	800E7BE8	ovl1.bss	block	0x4	-
-D_800E7BEC	800E7BEC	ovl1.bss	block	0x3	-
-D_800E7BEF	800E7BEF	ovl1.bss	block	0x1	-
+D_800E7BEC	800E7BEC	ovl1.bss	block	0x4	-
 D_800E7BF0	800E7BF0	ovl1.bss	block	0x4	-
 D_800E7BF4	800E7BF4	ovl1.bss	block	0x4	-
 D_800E7BF8	800E7BF8	ovl1.bss	block	0x4	-

@@ -49,7 +49,9 @@ extern u8 D_C9538[];
 extern E *D_800E7518;
 #endif
 extern s32 D_800E8208, D_800E7BEC, D_800D5F28, D_800DBD64;
+#ifndef TARGET_PC /* on PC the byte is (u8)D_800E7BEC, below */
 extern u8 D_800E7BEF;
+#endif
 extern struct { u8 pad0[8]; u16 mode; } D_8007EF30;
 extern u8 D_800C9530[], D_800C96C0[];
 void func_800B830C(void *);
@@ -187,6 +189,18 @@ void func_8009F2F8(G **dl, s32 v) {
         { G *d = g++; d->w0 = 0xDE000000; d->w1 = (u32)D_C9538; }
 #endif
         { G *d = g++; d->w0 = 0xE3000C00; d->w1 = 0x80000; }
+#ifdef TARGET_PC
+        /* PC: D_800E7BEF is the fourth byte of the s32 D_800E7BEC, its low byte in the N64's byte order: how many frames
+         * the entrance's name display has been up. On a PC that byte is the value's top one, 0, so func_80095884 drew
+         * nothing. D_800E7BEF has no use on PC (docs/port.md, "Byte order on PC"). */
+        if ((D_8007EF30.mode & 0x10) && func_800AA05C(i + 2) >= 0) {
+            func_80095884(&g, (u8)D_800E7BEC | 0x100, func_800AA070(i), teamName(func_800AA070(i + 2)));
+        } else if ((D_8007EF30.mode & 0x60) && func_800AA0D8(i + 1) >= 0) {
+            func_80095884(&g, (u8)D_800E7BEC, func_800AA070(i), func_800AA070(i + 1));
+        } else {
+            func_80095884(&g, (u8)D_800E7BEC, func_800AA070(i), 0);
+        }
+#else
         if ((D_8007EF30.mode & 0x10) && func_800AA05C(i + 2) >= 0) {
             func_80095884(&g, D_800E7BEF | 0x100, func_800AA070(i), teamName(func_800AA070(i + 2)));
         } else if ((D_8007EF30.mode & 0x60) && func_800AA0D8(i + 1) >= 0) {
@@ -194,6 +208,7 @@ void func_8009F2F8(G **dl, s32 v) {
         } else {
             func_80095884(&g, D_800E7BEF, func_800AA070(i), 0);
         }
+#endif
     }
     if (v > 0) {
         fade(&g, v);

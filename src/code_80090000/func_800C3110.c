@@ -18,8 +18,13 @@ typedef struct {
     s16 f6B4;
     s16 f6B6;
     s16 f6B8;
+#ifdef TARGET_PC
+    u8 pad6BA[4];
+    s16 f6BE; /* PC: the whole s16, whose low byte is the N64's f6BF */
+#else
     u8 pad6BA[5];
     s8 f6BF;
+#endif
     u8 pad6C0[4];
     union { s32 w; struct { u16 hi, lo; } h; } f6C4;
     u8 f6C8;
@@ -86,7 +91,15 @@ void func_800C3110(s32 a, s32 b) {
         w->f6B4 = 0;
         w->f6B6 = 0;
     }
+#ifdef TARGET_PC
+    /* PC: f6BF is the second byte of the s16 at +0x6BE that func_800C3BF8 and func_800C4140 set to 2 or 0 (f6BE in
+     * their views), its low byte in the N64's byte order and its high byte, 0, on a PC. The PC takes the low byte of
+     * the whole s16, so the entrances' animations ease into each other as on the N64 (docs/port.md, "Byte order on
+     * PC"). */
+    poseEntityAtAnimFrame(id, w->f6B2, w->f6B4, &w->f680, 0, (u8)w->f6BE);
+#else
     poseEntityAtAnimFrame(id, w->f6B2, w->f6B4, &w->f680, 0, w->f6BF);
+#endif
     if (w->f6C4.w == 4) {
         updatePartDrawGroups(id);
         func_8000CD18(id, 90.0f, 0.0f);
