@@ -59,11 +59,30 @@ Group is the select-screen page or the table the name is in; five pages are name
 Flock, WCW, Cruiserweights), the others by their number. A character with no name is in no table, so the menus never
 offer it.
 
-The profile column is the number of the character's profile among the game's resources (the packed files in the
-ROM). A profile is 64 bytes that say how the character fights: its speed, its offence and defence for each body part,
-how fast its health comes back, and marks such as the one that makes it a manager or valet. The move table is the next
-resource and the animation list the one after: Sting's profile is `0x1F7`, his moves `0x1F8` and his animations
-`0x1F9`. Characters with the same number fight the same way, whatever they look like.
+### The Profile column
+
+A character is made of two halves:
+
+- **How it looks**: its body, face, hair, costumes and colours. The game finds these by the character's id.
+- **How it fights**: three pieces of data that the game loads for it before a match.
+
+The ROM keeps its data in 7,657 numbered pieces, which the code calls resources. The three that decide how a character
+fights always sit next to each other, in this order:
+
+| Piece | What it holds | Sting's |
+| :-- | :-- | :-- |
+| the profile | speed, strength and toughness, how fast health comes back, and whether the character is a wrestler or a manager or valet | `0x1F7` |
+| the move table | which move each button gives, standing, in a grapple, on the ground and so on | `0x1F8` |
+| the animations | how the body moves in each move | `0x1F9` |
+
+The Profile column gives the number of the first piece, the profile; the other two are the next two numbers. So:
+
+- Two characters with the same number fight exactly alike, whatever they look like. Thirteen show `0x1F7`, Sting's:
+  Sting himself, eleven characters without a name, and Sister Sherri. They are Sting's fighting data under other looks.
+- A number of its own means a way of fighting of its own. `0x20A` shows `0x1C7`: it has its own three pieces, close to
+  Sting's.
+
+[profiles.md](profiles.md) says what is inside a profile, byte by byte, and lists all 76 with their values.
 
 | Id | Long name | Short name | Group | Profile | Notes |
 | :-- | :-- | :-- | :-- | :-- | :-- |

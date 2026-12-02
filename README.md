@@ -44,6 +44,7 @@ If `build.py` can't find decompdecomp's Python, run it with that interpreter dir
 | `docs/sdk_functions.md` | The Nintendo SDK functions in the main program, with the evidence for each name. |
 | `docs/wrestler.md` | The wrestler record explained: coordinates, ring zones and boundaries, states and grapples, health and spirit. |
 | `docs/characters.md` | Every character by id (`0xBNN`): names, select-screen group, profile resource; where the game keeps them. |
+| `docs/profiles.md` | The 64-byte character profile: what each byte and mark does in a match, and all 76 profiles decoded. |
 | `docs/port.md` | How the same C builds the N64 ROM and the PC port: `TARGET_PC`, `port.h`, the ROM loader on PC. |
 | `game.ld` | Places every function and data block at its original address. |
 | `build.json`, `build.py` | How each file is built, and the build. |
