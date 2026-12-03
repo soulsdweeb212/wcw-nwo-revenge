@@ -67,11 +67,11 @@ These exist only under `TARGET_PC`:
 - `port_championship_matches`, a setting of the port's (1 to 9; the original game's 9): `func_800B0774` starts a
   championship run at round 9 minus it, so a shorter run leaves out the first contenders and still ends with the title
   match, round 8.
-- `port_cruiserweight_all_groups`, a setting of the port's (off: the original game's): it opens the Cruiserweight title
-  to every group. The Cruiserweight championship has a character select of its own, name tables 0x0B and 0x0C, which
-  `func_800B0DD4` starts on and `goBackToPreviousMenu` goes back to, and `func_800B0774` draws its contenders from its
-  cup's list of 14 cruiserweights. With the setting the select shows the 9 pages the other titles show, and the
-  contenders are drawn from every wrestler, as the other singles titles' are.
+- `port_cruiserweight_all_groups`, a setting of the port's (off: the original game's): it lets a wrestler of any group
+  enter the Cruiserweight title. The Cruiserweight championship has a character select of its own, name tables 0x0B
+  and 0x0C, which `func_800B0DD4` starts on and `goBackToPreviousMenu` goes back to, and `func_800B0774` draws its
+  contenders from its cup's list of 14 cruiserweights. With the setting the select shows the 9 pages the other titles
+  show; the contenders still come from the list of 14, so the opponents stay cruiserweights.
 - `port_costume_ramp`, the player's own costume colours (the port's Costume Colours window): `func_8000B884`, which
   colours a body part's palette, asks for a 16-shade ramp for colour 1 and colour 2 of the wrestler the entity shows
   (its character id, `D_8006A2A4`) and, when the port has one, uses it for the keyed entries in place of the row of the

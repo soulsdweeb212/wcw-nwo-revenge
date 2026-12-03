@@ -244,11 +244,11 @@ void port_present(s32 kind);
  * round 9 - n, so a shorter run leaves out the first contenders and still ends with the title match (round 8). */
 s32 port_championship_matches(void);
 
-/* port_cruiserweight_all_groups: nonzero when the port opens the Cruiserweight title to every group. In the original
- * game the Cruiserweight championship (the cup with flag 0x2000) has a character select of its own, name tables 0x0B
- * and 0x0C (func_800B0DD4, goBackToPreviousMenu), and draws its contenders from its cup's list of 14 cruiserweights
- * (func_800B0774). With the setting, its select shows the 9 pages the other titles show, and its contenders are drawn
- * from every wrestler, as the other singles titles' are. */
+/* port_cruiserweight_all_groups: nonzero when the port lets a wrestler of any group enter the Cruiserweight title. In
+ * the original game the Cruiserweight championship (the cup with flag 0x2000) has a character select of its own, name
+ * tables 0x0B and 0x0C (func_800B0DD4, goBackToPreviousMenu), and draws its contenders from its cup's list of 14
+ * cruiserweights (func_800B0774). With the setting, its select shows the 9 pages the other titles show; its contenders
+ * still come from the list of 14, so the opponents stay cruiserweights. */
 s32 port_cruiserweight_all_groups(void);
 
 /* port_costume_ramp: the player's own colour for colour 1 or 2 (channel) of wrestler `character` (the game's character
