@@ -74,7 +74,13 @@ s32 func_800B0DD4(s32 i) {
     r = D_80038A90;
     D_8007EF30.mode = f;
     D_8007EF30.fC = (f & 0x20) ? 2 : 1;
+#ifdef TARGET_PC
+    /* PC: with the port's setting (port.h, port_cruiserweight_all_groups), the Cruiserweight championship's select
+     * starts on the first of the 9 pages the other titles show, not on its own two (tables 0x0B and 0x0C). */
+    if ((D_8007EF30.mode & 0x2000) && !port_cruiserweight_all_groups()) {
+#else
     if (D_8007EF30.mode & 0x2000) {
+#endif
         D_8007EF30.f10 = 0xB;
     } else {
         D_8007EF30.f10 = 0;

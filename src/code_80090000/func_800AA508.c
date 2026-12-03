@@ -227,7 +227,11 @@ s32 func_800AA508(Menu *m) {
         }
         p = &D_800E8230[cur];
 #ifdef TARGET_PC
-        if ((D_8007EF30.mode & 0x8000) && (((Nw2Cup *)SLOT_TO_PTR(D_8007EF30.f30))->flags & 0x2000)) {
+        /* PC: going back to an earlier player's choice, the Cruiserweight championship looks for the wrestler on its
+         * own two pages first (the 0x1000 mark: findIdSubTableIndex searches tables 12 down to 0). With the port's
+         * setting (port.h, port_cruiserweight_all_groups), it looks on the 9 pages, as the other titles do. */
+        if ((D_8007EF30.mode & 0x8000) && (((Nw2Cup *)SLOT_TO_PTR(D_8007EF30.f30))->flags & 0x2000) &&
+            !port_cruiserweight_all_groups()) {
 #else
         if ((D_8007EF30.mode & 0x8000) && (D_8007EF30.f30->f6 & 0x2000)) {
 #endif

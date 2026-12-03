@@ -160,7 +160,10 @@ void func_800B0774(void) {
         }
         i = 1;
 #ifdef TARGET_PC
-        if (CUP->flags & 0x2000) {
+        /* PC: with the port's setting (port.h, port_cruiserweight_all_groups), the Cruiserweight title's contenders
+         * are drawn from every wrestler, 1 to 0x3F, as the other singles titles' are, not from its list of 14
+         * cruiserweights. func_800B0524 leaves the list out for this cup, so it excludes no one. */
+        if ((CUP->flags & 0x2000) && !port_cruiserweight_all_groups()) {
 #else
         if (D_8007EF30.cup->flags & 0x2000) {
 #endif
