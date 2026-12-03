@@ -1926,7 +1926,7 @@ typedef struct {
  * PC layout. Its first 0x20 bytes follow the PC layout of Nw2TextureDisplayObj, as the assert below checks: fC to f1C
  * are that struct's colorPtr (the vertices), dl (the material's display list, which ends with a branch to next), next
  * (the display list of the vertices and triangles), tex and palette, all addresses. f20 and f24 are the work blocks
- * (Nw2SceneWork, from the pool at D_80046858) of the record's two vertex groups, which func_80005014 asks
+ * (Nw2SceneWork, from the pool at D_80046858) of the record's two vertex groups, which setUpPartSeams asks
  * func_8000160C for (f20 the second group, f24 the first), or NULL. They are pointers like the record's other
  * addresses: only records that keep their N64 layout hold handles. f28 is the arena that func_8000498C takes the
  * vertex and display-list buffers from (func_80007B50, func_80007B84), or NULL when they come from the heap. Every

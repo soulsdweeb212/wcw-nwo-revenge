@@ -893,6 +893,7 @@ src/main/buildEntityPartTransforms.c
 src/main/buildEulerRotationMatrixDegrees.c
 src/main/buildObjectChain.c
 src/main/buildObjectDisplayListTail.c
+src/main/buildPlayerBodyParts.c
 src/main/buildRopeTriangleList.c
 src/main/buildSceneSetupDisplayList.c
 src/main/buildVertexDisplayList.c
@@ -968,7 +969,6 @@ src/main/func_80004BA8.c
 src/main/func_80004E08.c
 src/main/func_80004F80.c
 src/main/func_80004FC0.c
-src/main/func_80005014.c
 src/main/func_80005204.c
 src/main/func_8000520C.c
 src/main/func_80005304.c
@@ -1024,7 +1024,6 @@ src/main/func_8000B710.c
 src/main/func_8000B728.c
 src/main/func_8000B884.c
 src/main/func_8000BB40.c
-src/main/func_8000BDD0.c
 src/main/func_8000C1B8.c
 src/main/func_8000C784.c
 src/main/func_8000C91C.c
@@ -1139,6 +1138,7 @@ src/main/releaseObjectHeapBlocks.c
 src/main/releaseResourcePool.c
 src/main/setCameraView.c
 src/main/setIndexedS16Pair.c
+src/main/setUpPartSeams.c
 src/main/setupSideSlotRamp.c
 src/main/setupTiltedPerspectiveCamera.c
 src/main/sinf.c

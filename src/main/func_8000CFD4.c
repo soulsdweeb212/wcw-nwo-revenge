@@ -9,7 +9,7 @@ s32 releaseHeapBlock(void *);
 void func_80007AFC(void *);
 void func_80008B5C(s16);
 void func_80008C94(s16);
-void func_8000BDD0(s16);
+void buildPlayerBodyParts(s16);
 extern u16 *D_80031998[];
 extern void ***D_80032B44[];
 extern s16 D_8003673C[];
@@ -93,7 +93,7 @@ void func_8000CFD4(s16 arg0, u32 arg1, s16 arg2, s16 arg3, s32 arg4, s8 arg5, s8
 #else
     func_80007AFC(D_8007C3D0[arg0]);
 #endif
-    func_8000BDD0(arg0);
+    buildPlayerBodyParts(arg0);
     func_80008B5C(arg0);
     func_80008C94(arg0);
 }

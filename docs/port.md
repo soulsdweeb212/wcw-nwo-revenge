@@ -400,7 +400,7 @@ The records:
 5. **The scene graph: the 0xDC-byte object and its work block** (`Nw2SceneObj`, `Nw2SceneWork`). The object is a node
    of the scene graph (links, matrices, the vertices and display list it draws); its work block, 0xB8 bytes from the
    pool in `D_80046858`, says what to draw. About 45 files step arrays of objects by 0xDC and 0x13C4 (23 objects), and
-   20 labels reach their fields, so both keep their N64 layout and hold handles. `func_80004BA8`, `func_80005014`,
+   20 labels reach their fields, so both keep their N64 layout and hold handles. `func_80004BA8`, `setUpPartSeams`,
    `func_80005204`, `func_8000520C`, `func_8000D718`, `func_80007818`, `func_80007874`, `func_80010E6C` and
    `func_80011764` have PC definitions that read and write them this way.
 6. **The players' mesh arenas** (`D_8007C3D0`, `Nw2MeshArena`): two pools per player that display records take their
@@ -819,7 +819,7 @@ rates what it would do. Run it in `source/`:
 python3 tools/port_calls.py                                   # every call rated crash or wrong value, and a summary
 python3 tools/port_calls.py --tsv /tmp/calls.tsv --externs /tmp/externs.tsv   # every flagged call; the extern table
 python3 tools/port_calls.py --allow FILE                      # FILE lists calls that wait for a later step
-python3 tools/port_calls.py --only src/main/func_8000BDD0.c   # report only the calls made in the files named
+python3 tools/port_calls.py --only src/main/buildPlayerBodyParts.c   # report only the calls made in the files named
 python3 tools/port_calls.py --tables > port/call_tables.txt   # the tables of function addresses, for a machine with no ROM
 ```
 

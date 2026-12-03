@@ -43,7 +43,8 @@ void func_80004AFC(void *arg0);                                      /* func_800
 void func_80004BA8(void *obj, void *rec, void *arena, s16 id, void *parent, void *child,
                    void *next);                                      /* func_80004BA8.c, PC definition */
 void convertRgba16ToGrayscale(u16 *pixels, u16 pixelCount);          /* convertRgba16ToGrayscale.c */
-void func_80005014(void *obj, void *rec, void *ownerA, void *ownerB); /* func_80005014.c, PC definition */
+void setUpPartSeams(void *obj, void *rec, void *ownerA,
+                    void *ownerB);                                   /* setUpPartSeams.c, PC definition */
 void func_80005204(void *obj, void *dl);                             /* func_80005204.c, PC definition */
 void func_8000520C(void *obj, void *rec);                            /* func_8000520C.c, PC definition */
 void func_80005304(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
@@ -252,8 +253,8 @@ extern Nw2TexPair D_80070458[4];
  * D_800706C4 and others) reach its fields; on PC they do not exist, and files read the records by field name. */
 extern Nw2AnimStream D_800706A8[4];
 /* main .bss: four slots of 23 display records, one slot per wrestler's body parts, beside the objects of
- * D_800651A0's slot: func_8000C91C clears them, func_8000BDD0 and func_8000C1B8 load them, func_8000CD84 frees them.
- * Record 5 is the head, whose texture and palette func_8000B728 refills and applyEntityTextureMasks and
+ * D_800651A0's slot: func_8000C91C clears them, buildPlayerBodyParts and func_8000C1B8 load them, func_8000CD84
+ * frees them. Record 5 is the head, whose texture and palette func_8000B728 refills and applyEntityTextureMasks and
  * func_8000C784 mask (with records 3 and 4). The N64 labels D_80073ECC, D_80073F34, D_80073FA4 and D_80073FA8 have no
  * PC symbol: code reads D_80073EB0[n][k] by field name. */
 extern Nw2Descr4BA8 D_80073EB0[4][23];
@@ -263,9 +264,9 @@ extern Nw2Descr4BA8 D_80073EB0[4][23];
 extern u8 *D_8007BD38;
 /* main .bss: the players' mesh arenas (Nw2MeshArena, common.h; room for 6, players 0-3 use 0-3), which hand out the
  * vertex and display-list buffers of a player's meshes: func_8000C91C clears both bases the first time and sizes arena
- * n with func_80007A74, func_8000BDD0 passes &D_8007C3D0[n] to func_80004BA8 (a display record's f28), func_8000CFD4
- * empties it (func_80007AFC) and func_8000CD84 frees it (func_80007B08). The N64 label D_8007C3D8 (arena 0's cmds)
- * has no PC symbol. */
+ * n with func_80007A74, buildPlayerBodyParts passes &D_8007C3D0[n] to func_80004BA8 (a display record's f28),
+ * func_8000CFD4 empties it (func_80007AFC) and func_8000CD84 frees it (func_80007B08). The N64 label D_8007C3D8
+ * (arena 0's cmds) has no PC symbol. */
 extern Nw2MeshArena D_8007C3D0[NW2_MESH_ARENA_COUNT];
 /* main .bss: the texture-cache table: per player and body part, the heap block that loadTextureIntoCacheSlot loads
  * the part's colours and category ids into, or NULL (D_8007C318 holds each block's size in halfwords). func_8000C91C

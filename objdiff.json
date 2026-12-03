@@ -867,13 +867,13 @@
       "base_path": "build/src/main/func_80004FDC.o"
     },
     {
-      "name": "main/func_80005014",
-      "target_path": "build/asm/nonmatchings/main/func_80005014.o",
+      "name": "main/setUpPartSeams",
+      "target_path": "build/asm/nonmatchings/main/setUpPartSeams.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_80005014.c"
+        "source_path": "src/main/setUpPartSeams.c"
       },
-      "base_path": "build/src/main/func_80005014.o"
+      "base_path": "build/src/main/setUpPartSeams.o"
     },
     {
       "name": "main/func_80005204",
@@ -1567,13 +1567,13 @@
       "base_path": "build/src/main/loadTextureIntoCacheSlot.o"
     },
     {
-      "name": "main/func_8000BDD0",
-      "target_path": "build/asm/nonmatchings/main/func_8000BDD0.o",
+      "name": "main/buildPlayerBodyParts",
+      "target_path": "build/asm/nonmatchings/main/buildPlayerBodyParts.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/main/func_8000BDD0.c"
+        "source_path": "src/main/buildPlayerBodyParts.c"
       },
-      "base_path": "build/src/main/func_8000BDD0.o"
+      "base_path": "build/src/main/buildPlayerBodyParts.o"
     },
     {
       "name": "main/func_8000C1B8",

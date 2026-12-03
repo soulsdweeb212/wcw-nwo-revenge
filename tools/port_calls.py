@@ -68,7 +68,7 @@ Usage, from source/ (Python 3.8 or later with only its standard library, and cla
     python3 tools/port_calls.py --tsv /tmp/calls.tsv --externs /tmp/externs.tsv
     python3 tools/port_calls.py --allow FILE                FILE lists the calls that wait for a later step
     python3 tools/port_calls.py --files-from LIST           the file set from LIST (one path per line)
-    python3 tools/port_calls.py --only src/main/func_8000BDD0.c    report only the calls made in these files
+    python3 tools/port_calls.py --only src/main/buildPlayerBodyParts.c    report only the calls made in these files
                                                             (all after one --only; a second --only replaces the first)
     python3 tools/port_calls.py --tables > port/call_tables.txt
                                                             the tables of function addresses and the functions each

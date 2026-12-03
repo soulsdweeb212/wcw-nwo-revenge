@@ -704,8 +704,8 @@ TABLES = {
     "D_8002EEB0": Arr(3, Ptr(PORT)),                                  # the three framebuffers
     "nw2ResourceCacheHead": Ptr(Data(1)),                              # the resource cache's first entry: 0 at start
     "D_80031060": Arr(10, Ptr(Data(2))),                               # sound ids, by group (func_8000E4FC)
-    "D_800317F0": Arr(52, Ptr(Data(2))),                               # 52 tables of s16 (func_8000BDD0)
-    "D_80031998": Arr(10, Ptr(Data(2))),                               # 10 tables of u16, by bank (func_8000BDD0)
+    "D_800317F0": Arr(52, Ptr(Data(2))),                               # 52 tables of s16 (buildPlayerBodyParts)
+    "D_80031998": Arr(10, Ptr(Data(2))),                               # a u16 table per bank (buildPlayerBodyParts)
     "D_80032B44": Arr(10, Ptr(Arr(AUTO, Ptr(Arr(AUTO, Ptr(Data(2))))))),  # bank -> index -> list of s16 tables
     "D_800360F0": Arr(5, Ptr(Arr(AUTO, Ptr(Arr(AUTO, Ptr(Data(2))))))),   # the same shape, u16 (func_8000C1B8)
     "D_80036710": Arr(10, Ptr(Arr(AUTO, Ptr(Data(2))))),               # group -> id -> u16 pairs (func_8000B630)

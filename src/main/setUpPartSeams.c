@@ -1,9 +1,16 @@
 /* @header
- * func_80005014
+ * setUpPartSeams  (originally func_80005014)
  * VRAM 0x80005014 | ROM 0x5C14 | size 0x1F0
- * asm: asm/nonmatchings/main/func_80005014.s
+ * asm: asm/nonmatchings/main/setUpPartSeams.s
  */
 #include "common.h"
+
+/* setUpPartSeams: gets a body part (obj, with its display record rec) ready to be drawn joined to two neighbouring
+ * parts, ownerA and ownerB, so the body stays whole where it bends. The record's vertices hold rec->b vertices for
+ * ownerB first, then rec->a for ownerA, then the part's own. Each group gets a work block (Nw2SceneWork), chained
+ * from the object's first: the own vertices stay the object's, the A group is owned by ownerA and the B group by
+ * ownerB, so each group moves with its owner's matrix. The two extra blocks come from func_8000160C the first time; a
+ * group with no vertices is emptied and left out of the chain. buildPlayerBodyParts calls it for seven parts. */
 
 #ifdef TARGET_PC
 /* PC: Node5014 is a work block (func_8000160C hands them out), which keeps its N64 layout (Nw2SceneWork in common.h),
@@ -112,7 +119,7 @@ static inline void func_80005014_set(Node5014 *n, s16 w, s16 h, u8 *base)
  * func_8000160C reads its argument (the object whose work-block chain gets the new block). The N64's first call passes
  * none, but a0 still holds arg0 there (asm: a0 is first changed by the second call's delay slot, which sets it to arg0
  * again), so func_8000160C gets the object, as in the second call; on PC it is passed explicitly. */
-void func_80005014(void *obj, void *rec, void *ownerA, void *ownerB)
+void setUpPartSeams(void *obj, void *rec, void *ownerA, void *ownerB)
 {
     Desc5014 *arg1 = rec;
     Node5014 *first = SLOT_TO_PTR(((Nw2SceneObj *)obj)->work);
@@ -147,7 +154,7 @@ void func_80005014(void *obj, void *rec, void *ownerA, void *ownerB)
     cur->next = 0;
 }
 #else
-void func_80005014(u8 *arg0, Desc5014 *arg1, s32 arg2, s32 arg3)
+void setUpPartSeams(u8 *arg0, Desc5014 *arg1, s32 arg2, s32 arg3)
 {
     Node5014 *first = *(Node5014 **)(arg0 + 0x14);
     Node5014 *cur;

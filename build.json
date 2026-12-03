@@ -1146,12 +1146,12 @@
    "own": {}
   },
   {
-   "name": "func_80005014",
+   "name": "setUpPartSeams",
    "seg": "main",
    "vram": 2147504148,
    "rom": 23572,
-   "asm": "asm/nonmatchings/main/func_80005014.s",
-   "c": "src/main/func_80005014.c",
+   "asm": "asm/nonmatchings/main/setUpPartSeams.s",
+   "c": "src/main/setUpPartSeams.c",
    "own": {}
   },
   {
@@ -1856,12 +1856,12 @@
    "own": {}
   },
   {
-   "name": "func_8000BDD0",
+   "name": "buildPlayerBodyParts",
    "seg": "main",
    "vram": 2147532240,
    "rom": 51664,
-   "asm": "asm/nonmatchings/main/func_8000BDD0.s",
-   "c": "src/main/func_8000BDD0.c",
+   "asm": "asm/nonmatchings/main/buildPlayerBodyParts.s",
+   "c": "src/main/buildPlayerBodyParts.c",
    "own": {}
   },
   {

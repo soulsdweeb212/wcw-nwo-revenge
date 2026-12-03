@@ -1,9 +1,25 @@
 /* @header
- * func_8000BDD0
+ * buildPlayerBodyParts  (originally func_8000BDD0)
  * VRAM 0x8000BDD0 | ROM 0xC9D0 | size 0x3E8
- * asm: asm/nonmatchings/main/func_8000BDD0.s
+ * asm: asm/nonmatchings/main/buildPlayerBodyParts.s
  */
 #include "common.h"
+
+/* buildPlayerBodyParts: builds the 3D body of the character in player slot arg0 (0 to 3), the shapes of its parts;
+ * the textures and colours are loaded afterwards (func_8000C1B8). It reads what the slot was given (func_8000C91C,
+ * func_8000CFD4): the character id (D_8006A2A4), its head (D_8007DFB0: which of the character's head records in
+ * D_80032B44) and its look (D_8007DFBC). The character's body type (D_80031998, low 7 bits) and the look pick a body
+ * mesh set (D_800360F0, then D_800317F0), which the slot keeps in D_80070450.
+ * - Parts 1 to 19 (the pelvis, the spine up to the head, the legs and the arms: docs/wrestler.md, "Joint positions")
+ *   each become one of the slot's 23 scene objects (D_800651A0, 0x13C4 bytes a slot), with a display record
+ *   (D_80073EB0) and its mesh loaded into the slot's arena (D_8007C3D0) by func_80004BA8. Parts 4 and 5, the neck and
+ *   the head, come from the head record; the others from the body mesh set (D_80031088 gives each part's place in it).
+ * - The head record's third mesh (Sting's hair), when it has one, becomes object 20, a child of the head drawn in its
+ *   group; else object 20 is hidden (draw group 0x80).
+ * - setUpPartSeams joins seven parts to their neighbours: the belly (2), the neck (4), the hips (7, 14), the elbows
+ *   (11, 16) and the pelvis (1), so the body bends without cracks at those joints.
+ * - Last, the sort centres and depth biases of the shoulders, chest, hips, knees and feet are nudged; they order the
+ *   parts when they are drawn. */
 
 extern u16 D_8006A2A4[];
 extern s16 D_8007DFBC[];
@@ -24,7 +40,7 @@ extern u8 D_80070450[];
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_80004BA8, which takes the child object as a pointer */
 void func_80004BA8(void *, void *, void *, s16, void *, s32, void *);
 #endif
-void func_80005014(void *, void *, void *, void *);
+void setUpPartSeams(void *, void *, void *, void *);
 
 #ifdef TARGET_PC
 /* PC: an object is the scene graph's Nw2SceneObj (common.h), which keeps the N64's 0xDC bytes, so the byte offsets
@@ -37,7 +53,7 @@ typedef struct { u8 d[0xDC]; } ObjDC;
 typedef struct { u8 d[0x2C]; } Slot2C;
 #endif
 
-void func_8000BDD0(s16 arg0) {
+void buildPlayerBodyParts(s16 arg0) {
     u32 i;
     u16 w;
     s32 bank;
@@ -147,13 +163,13 @@ void func_8000BDD0(s16 arg0) {
         *(void **)((u8 *)s3 + 0x450) = NULL;
 #endif
     }
-    func_80005014(&s3[2], &s4[2], &s3[1], &s3[3]);
-    func_80005014(&s3[4], &s4[4], &s3[3], &s3[5]);
-    func_80005014(&s3[7], &s4[7], &s3[6], &s3[1]);
-    func_80005014(&s3[14], &s4[14], &s3[13], &s3[1]);
-    func_80005014(&s3[11], &s4[11], &s3[9], &s3[12]);
-    func_80005014(&s3[16], &s4[16], &s3[17], &s3[19]);
-    func_80005014(&s3[1], &s4[1], &s3[7], &s3[14]);
+    setUpPartSeams(&s3[2], &s4[2], &s3[1], &s3[3]);
+    setUpPartSeams(&s3[4], &s4[4], &s3[3], &s3[5]);
+    setUpPartSeams(&s3[7], &s4[7], &s3[6], &s3[1]);
+    setUpPartSeams(&s3[14], &s4[14], &s3[13], &s3[1]);
+    setUpPartSeams(&s3[11], &s4[11], &s3[9], &s3[12]);
+    setUpPartSeams(&s3[16], &s4[16], &s3[17], &s3[19]);
+    setUpPartSeams(&s3[1], &s4[1], &s3[7], &s3[14]);
 #ifdef TARGET_PC
     /* PC: the same stores into the first work blocks of objects 12, 19, 3, 4, 7, 14, 6, 13, 8 and 15. The N64 reads
      * each object's +0x14 (0xA64 is object 12's, 0x1068 object 19's, and so on) as the block's address; on PC that

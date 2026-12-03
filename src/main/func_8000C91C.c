@@ -51,7 +51,7 @@ void func_80004B34(void *, void *, s32, f32, f32, f32);
 void func_80007A74(void *, s32, s32);
 void func_80008B5C(s16);
 void func_80008C94(s16);
-void func_8000BDD0(s16);
+void buildPlayerBodyParts(s16);
 void func_8000C1B8(s16, s16);
 void buildObjectChain(void *, void *);
 
@@ -153,7 +153,7 @@ void func_8000C91C(s16 arg0, u16 arg1, s16 arg2, s16 arg3, s32 arg4, s8 arg5, s8
 #else
     func_80007A74(D_8007C3D0[arg0], 0x2BC, 0x4B0);
 #endif
-    func_8000BDD0(arg0);
+    buildPlayerBodyParts(arg0);
     func_8000C1B8(arg0, 0);
     func_8000C1B8(arg0, 1);
     func_80008B5C(arg0);
