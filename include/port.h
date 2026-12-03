@@ -251,7 +251,48 @@ s32 port_championship_matches(void);
  * still come from the list of 14, so the opponents stay cruiserweights. */
 s32 port_cruiserweight_all_groups(void);
 
-/* port_costume_ramp: the player's own colour for colour 1 or 2 (channel) of wrestler `character` (the game's character
+/* ---- Extra Characters: characters the port puts on the select pages (the port's Enhancements menu) ----
+ * The port can add characters the game never offers (0x20A, the managers, the valets, and eleven wrestlers with no
+ * name that wrestle with Sting's profile, moves and animations) to the select pages that have room and no wrestler to
+ * unlock: nWo Red, EWF and DAW. The port's src/extra_characters.c
+ * gives each a name entry on its page and answers the functions below. With the setting off they answer as the game
+ * would without the port, and every page is the original's.
+ *
+ * PORT_WRESTLER_NUMBERS: how many wrestler numbers the costume memory has room for on PC. Each name entry gives its
+ * wrestler a number (Nw2NameEntry's value): 1 to 63 for the select pages' wrestlers, 64 to 71 for the managers and 72
+ * to 76 for the valets. The costume memory (D_8003A594: four costume records of 0x2A bytes for each number, number 0
+ * the fallback) has room for 80 numbers on the N64 (func_8002B750 allocates it, func_8002BAB8 builds it, func_8002B790
+ * and func_8002B7E0 find a record in it). On PC it has room for 96, so a character with no name entry in the game
+ * (0x20A and the eleven with Sting's profile) gets a number of its own from 77 up. Nothing else limits a number below
+ * 256: a name entry keeps it in a byte. */
+#define PORT_WRESTLER_NUMBERS 96
+
+/* port_extra_number(i): the wrestler number of the i-th character the port has put on a select page (counted from 0),
+ * or 0 past the last. A championship run also draws its contenders from them (func_800B0774), as it draws them from
+ * the numbers 1 to 63 of the game's own wrestlers. */
+s32 port_extra_number(s32 i);
+
+/* port_moves_from(id): for a manager or valet the port has put on a select page, the character whose profile, moves
+ * and animations it wrestles with, as a wrestler would (a manager's own profile keeps it outside the ring, with no
+ * grapples); 0 for any other character. The match asks for each wrestler it loads (loadPlayerResourceSet, func_800C0354
+ * for a newcomer), but not for a manager a singles match brings to ringside with the wrestler it manages: it stays a
+ * manager, as in the original game. */
+s32 port_moves_from(s32 id);
+
+/* port_extra_costumes_changed(id): the game has changed the costumes of character id (func_800BA1A4, after the Costume
+ * Change menu's Decision or its return to the default costumes), whose number is past the 64 the save keeps costumes
+ * for: the port keeps them in a file of its own instead. port_costume_memory_built: func_8002BAB8 has just built every
+ * costume record again from the name tables (the first time the menus need them, and when a new save gives every
+ * wrestler the default costumes); the port puts back the costumes it keeps, which no save holds. */
+void port_extra_costumes_changed(s32 id);
+void port_costume_memory_built(void);
+
+/* port_titles_loaded: the save's title holders and challengers were just read into D_8007EF30 (func_800BA058). The port
+ * gives each one who is on no select page (a character the port put on one, with the setting off now) back the title's
+ * original holder or challenger, as a new save has them. */
+void port_titles_loaded(void);
+
+/* port_costume_ramp:the player's own colour for colour 1 or 2 (channel) of wrestler `character` (the game's character
  * id, bank << 8 | entry + 1), picked in the port's Costume Colours window. When there is one, it fills ramp with that
  * colour's 16 shades, lightest first, as a row of the game's colour table (resource 0xA51): RGBA5551 in the N64's byte
  * order, as the palettes stay on PC. It returns 1 then, and 0 when the game's own colour applies. func_8000B884 asks

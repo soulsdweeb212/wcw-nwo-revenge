@@ -21,7 +21,12 @@ void func_8002BAB8(void) {
     u8 *out=D_8003A594;
     s32 value,variant,k,j;
     Nw2IdTableEntry *e;
+#ifdef TARGET_PC
+    /* PC: every number the costume memory has room for (port.h, PORT_WRESTLER_NUMBERS), not 80. */
+    for(value=0;value<PORT_WRESTLER_NUMBERS;value++) {
+#else
     for(value=0;value<80;value++) {
+#endif
         for(variant=0;variant<4;) {
             for(k=0;k<11;k++) {
                 for(j=0;j<lookupSubTables[k].count;j++) {
@@ -35,4 +40,9 @@ found:
             out+=0x2A;
         }
     }
+#ifdef TARGET_PC
+    /* PC: the costumes of the characters the port adds to the select pages are in no save; the port puts them back
+     * (port.h, port_costume_memory_built). */
+    port_costume_memory_built();
+#endif
 }

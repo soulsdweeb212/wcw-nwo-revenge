@@ -22,7 +22,12 @@ extern Nw2LookupEntry D_8003A59C;
 extern Nw2Move *D_8003A594;
 
 static inline Nw2Move *nw2MoveFor(s32 move, u32 slot) {
+#ifdef TARGET_PC
+    /* PC: the numbers 1 to PORT_WRESTLER_NUMBERS - 1 (port.h), not 1 to 0x4F. */
+    if ((u32)(move - 1) >= PORT_WRESTLER_NUMBERS - 1) {
+#else
     if ((u32)(move - 1) >= 0x4F) {
+#endif
         goto fallback;
     }
     if (slot < 4) {

@@ -50,8 +50,19 @@ void func_800C0354(void) {
     case 1: {
         u16 v; s32 i; s32 lo; s32 j;
         func_8000DB90(D_800FADB8,0);
+#ifdef TARGET_PC
+        /* PC: a manager or valet the port has put on a select page comes in with the profile, moves and animations
+         * it wrestles with (port.h, port_moves_from). The character table holds one pointer per bank, 8 bytes on
+         * PC, so it is read by index: the N64's j, the bank times 4 (its pointers' size), would read between two
+         * pointers for an odd bank and the wrong bank's list for an even one. */
+        v=D_800FAF5C->nextCharacterId;
+        if(port_moves_from((s16)v)!=0) v=port_moves_from((s16)v);
+        lo=v&0xFF; j=(v&0xF00)>>6; i=lo-1;
+        D_800EB4C0=((u16*)D_80038A64[j>>2])[i];
+#else
         v=D_800FAF5C->nextCharacterId; lo=v&0xFF; j=(v&0xF00)>>6; i=lo-1;
         D_800EB4C0=*(u16*)(*(u8**)((u8*)D_80038A64+j)+i*2);
+#endif
         func_80003684(buf,D_800EB4C0,D_80070494+0x10C+D_800FADB8*0x40);
         D_800FAF5C->step++; break;
     }

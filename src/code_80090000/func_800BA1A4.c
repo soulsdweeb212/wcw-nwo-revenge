@@ -68,6 +68,15 @@ void func_800BA1A4(s32 a, s32 j) {
     u8 *c;
 
     i = func_8002B5AC(a);
+#ifdef TARGET_PC
+    /* PC: the save holds the costumes of the first 64 wrestler numbers (64 records from 0x600). A character the port
+     * has put on a select page has a number past them: the port keeps its costumes in a file of its own (port.h,
+     * port_extra_costumes_changed); written here, they would run past the save's records and its buffer. */
+    if (i >= 64) {
+        port_extra_costumes_changed(a);
+        return;
+    }
+#endif
     if (j < 0) {
         for (j = 0; j < 4; j++) {
             copyRec(i, j);

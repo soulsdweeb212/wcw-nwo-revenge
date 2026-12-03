@@ -72,6 +72,35 @@ These exist only under `TARGET_PC`:
   and 0x0C, which `func_800B0DD4` starts on and `goBackToPreviousMenu` goes back to, and `func_800B0774` draws its
   contenders from its cup's list of 14 cruiserweights. With the setting the select shows the 9 pages the other titles
   show; the contenders still come from the list of 14, so the opponents stay cruiserweights.
+- `PORT_WRESTLER_NUMBERS` and the functions of the port's Extra Characters, which puts characters the game never
+  offers (0x20A, the managers, the valets and eleven wrestlers with no name) on the select pages that have room and no
+  wrestler to unlock (nWo Red, EWF and DAW), each with a name entry of the port's on its page. With the setting off
+  the game runs as without the port, but for a title still held by a character no page has any more (Titles, below).
+  - **More wrestler numbers.** The costume memory `D_8003A594` (four costume records for each wrestler number) has
+    room for `PORT_WRESTLER_NUMBERS`, 96 numbers, on PC, not 80: `func_8002B750` allocates it, `func_8002BAB8` builds
+    it, and `func_8002B790` and `func_8002B7E0` find records up to number 95. A character with no name entry in the
+    game gets a number from 77 up.
+  - **Contenders.** `func_800B0774` draws a singles title's contenders from the numbers 1 to 63 and from the numbers
+    of the characters on the pages (`port_extra_number`); the Cruiserweight title keeps its list of 14.
+  - **Managers and valets in the ring.** `loadPlayerResourceSet` (the four players) and `func_800C0354` (a newcomer:
+    a run-in, or the next wrestler of a battle royal) load a manager or valet with the profile, moves and animations
+    of the wrestler it borrows them from (`port_moves_from`): its own profile keeps it outside the ring, with no
+    grapples. A manager that a singles match brings to ringside with the wrestler it manages stays a manager: the
+    match puts it in player slot 2 or 3 (`func_800AC144`, case 0x17, from `func_8002B1D0`, the manager of the
+    wrestler in slot 0 or 1), and `loadPlayerResourceSet` leaves that slot's character as it is.
+  - **Costumes.** The save keeps the costumes of the first 64 numbers. `func_800BA1A4`, which writes one wrestler's
+    costumes into it, hands a higher number to the port instead (`port_extra_costumes_changed`), which keeps them in
+    a file of its own; on the N64 such a write ran past the save's records and its buffer. `func_8002BAB8` tells the
+    port each time it has built every costume record again (`port_costume_memory_built`), so that the port puts those
+    costumes back.
+  - **Titles.** `func_800BA058`, which reads the save's title holders and challengers, lets the port give anyone who is
+    on no select page back the title's original holder or challenger (`port_titles_loaded`): a character the port put
+    on a page that the setting has taken off again.
+  - **Heads.** No game file asks the port for a head. For a character in a place that wears another's head ("Head
+    from"), the port writes the other character's list into the character's entry of the head lists `D_80032B44`
+    (bank, then index; an address table on PC, filled by `tools/port_data.py`), so `buildPlayerBodyParts`,
+    `func_8000C1B8`, `func_8000C91C`, `func_8000CFD4`, `func_8000BB40` and `func_8000B41C` all find it; it writes the
+    character's own list back when the setting no longer asks for it.
 - `port_costume_ramp`, the player's own costume colours (the port's Costume Colours window): `func_8000B884`, which
   colours a body part's palette, asks for a 16-shade ramp for colour 1 and colour 2 of the wrestler the entity shows
   (its character id, `D_8006A2A4`) and, when the port has one, uses it for the keyed entries in place of the row of the
@@ -357,7 +386,10 @@ example `D_800706AC`, +4 of the stream record `D_800706A8`). On PC no label exis
 record by its own name and a field name or index. A label left in PC code fails to link, which shows where.
 
 **Address tables** (records that hold nothing but addresses) are plain arrays of pointers on PC: the draw tables
-`D_80046860` and `D_80047070`, the render-list table `D_80044590`, and the texture-cache table `D_8007C438`.
+`D_80046860` and `D_80047070`, the render-list table `D_80044590`, the texture-cache table `D_8007C438`, and the
+character table `D_80038A64` (a list of resource ids for each bank of character ids). Code reaches an entry by its
+index: N64 code that works out a byte offset, the index times 4, reads it at index `offset >> 2` on PC
+(`func_800C0354`).
 
 **`port_decls.h`** declares each of these variables once for the PC, with its PC type, and a game file that declares it
 its own N64 way wraps that line in `#ifndef TARGET_PC` (see "The PC declarations" above).

@@ -25,7 +25,12 @@ s32 func_8002B790(s32 arg0, u32 arg1) {
 #endif
     u32 idx;
 
+#ifdef TARGET_PC
+    /* PC: the numbers 1 to PORT_WRESTLER_NUMBERS - 1 (port.h), not 1 to 0x4F. */
+    if ((u32)(arg0 - 1) < PORT_WRESTLER_NUMBERS - 1) {
+#else
     if ((u32)(arg0 - 1) < 0x4F) {
+#endif
         if (arg1 < 4) {
             goto good;
         }

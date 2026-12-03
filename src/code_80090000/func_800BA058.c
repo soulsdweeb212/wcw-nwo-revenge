@@ -43,5 +43,10 @@ s32 func_800BA058(void) {
     func_800BACF0(n + 9, 1);
     func_800BACF0(n + 0x12, 2);
     func_800BACF0(n + 0x1B, 3);
+#ifdef TARGET_PC
+    /* PC: a holder or challenger on no select page goes back to the title's original one (port.h,
+     * port_titles_loaded). */
+    port_titles_loaded();
+#endif
     return D_800DCFBC;
 }

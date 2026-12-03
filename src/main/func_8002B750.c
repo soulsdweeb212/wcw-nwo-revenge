@@ -28,8 +28,14 @@ s32 allocateHeap(s32);
  * when it was just created. */
 s32 func_8002B750(void) {
     if (D_8003A594 == 0) {
+#ifdef TARGET_PC
+        /* PC: room for PORT_WRESTLER_NUMBERS numbers (port.h), not 80. */
+        D_8003A594 = allocateHeap(PORT_WRESTLER_NUMBERS * 4 * 0x2A);
+        func_8002BAB8();
+#else
         D_8003A594 = allocateHeap(0x3480);
         func_8002BAB8();
+#endif
         return 1;
     }
     return 0;

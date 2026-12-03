@@ -87,7 +87,11 @@ static inline void setLast(s32 v) {
 }
 
 void func_800B0774(void) {
+#ifdef TARGET_PC
+    s32 ids[0x40 + PORT_WRESTLER_NUMBERS]; /* PC: room for the port's extra characters too (below) */
+#else
     s32 ids[0x40];
+#endif
     u8 *list;
     s32 n;
     s32 i;
@@ -183,6 +187,17 @@ void func_800B0774(void) {
                     n++;
                 }
             }
+#ifdef TARGET_PC
+            /* PC: and the characters the port has put on the select pages, whose numbers come after the game's
+             * (port.h, port_extra_number). */
+            for (i = 0; port_extra_number(i) != 0; i++) {
+                a = func_8002B528(port_extra_number(i));
+                if (func_800B0524(a)) {
+                    ids[n] = a;
+                    n++;
+                }
+            }
+#endif
         }
         for (i = 0; i < n; i++) {
             s32 j = guRandom() % n;
