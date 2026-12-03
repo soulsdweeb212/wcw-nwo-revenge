@@ -1,9 +1,35 @@
 /* @header
- * func_800AA508
+ * goBackToPreviousMenu  (originally func_800AA508)
  * VRAM 0x800AA508 | ROM 0x56C78 | size 0x65C
- * asm: asm/nonmatchings/code_80090000/func_800AA508.s
+ * asm: asm/nonmatchings/code_80090000/goBackToPreviousMenu.s
  */
 #include "common.h"
+
+/* goBackToPreviousMenu: what the B button does in the menus. func_800AC144 calls it when the menu's answer is 0x200
+ * and the history is not empty, and func_800AB3AC for event 0x425 (after dropping one more history entry). Each step
+ * forward into a menu pushes the menu and the element it came from onto a history of 64 entries (D_800E7B68, menu |
+ * element << 8; D_800E7CB8 counts them; the push is in func_800AAF5C). Going back takes the last entry, puts that
+ * menu's cursor on that element, and returns the number of the menu that becomes current. First it tidies up after
+ * the menu being left (D_80038A90): menu 9 runs func_800ADEF8, menus 4 and 0x13 clear D_800E8204 and D_800E8200[0],
+ * menu 2 copies D_8007EF30 + 4 to D_800E9F70, and the select pages (0xD, 0xE) clear D_800E8200[D_800E6B7C]. Then, by
+ * the menu returned to:
+ * - menu 7: every player's chosen wrestler is cleared (-1), player 1 (D_8007FC30 = 0) chooses again, and element 3 of
+ *   menu 20 draws 0x120F.
+ * - a select page (0xD or 0xE): the previous player (D_8007FC30 - 1) chooses again, and element 3 of menu 20 draws
+ *   that player (0x1200 | player). The page shown is the one holding that player's earlier wrestler
+ *   (findIdSubTableIndex; in a Cruiserweight championship the cup's own pages first), and the cursor goes onto that
+ *   wrestler: func_800B11BC gives its list position, and the place is the position + 1, so element 10, the picture,
+ *   shows it. A player after the first has the earlier choice marked as undone (its id made negative). If the select
+ *   pages were already in use, a player of the other team gets the page slid in again (setUpSelectPage -1 and +1), a
+ *   player whose wrestler is on another page gets the other menu, and otherwise the page stays. Coming from another
+ *   menu, menu 0xD is set up in place, and in a championship entries 2 to 15 of the player table are reset
+ *   (func_800A9E74).
+ * - menu 0xC: if the element returned to has a description whose f12 is 0xB, the player becomes D_8007EF30 + 0xC,
+ *   func_800AEF28(0) runs and element 2 of menu 12 is shown; otherwise player 1, coming from another menu, runs
+ *   func_800AEF28(1).
+ * - menu 1, the main menu: func_800AD840 resets the setup (page 1, first place, player 1, the two select menus'
+ *   cursors, empty history) and func_800A9108 runs.
+ * A menu that becomes current starts with the slide offset 0x88 and the speed 0x10. */
 
 typedef struct { u8 pad0[0x12]; s16 f12; } Sub;
 #ifdef TARGET_PC
@@ -106,7 +132,7 @@ extern L lookupSubTables[];
 
 void func_800B5704(s32);
 void func_800ADEF8(void);
-void func_800B1484(s32, s32);
+void setUpSelectPage(s32, s32);
 void func_800A9E74(s32, s32, s32, s32, s32);
 s32 findIdSubTableIndex(s32);
 s32 func_800B11BC(s32, s32);
@@ -127,7 +153,7 @@ static inline void setId(s32 id) {
     D_8007EF30.fE = func_800B11BC(D_8007EF30.f10, D_8007EF30.pl[D_8007FC30].f4E);
 }
 
-s32 func_800AA508(Menu *m) {
+s32 goBackToPreviousMenu(Menu *m) {
     u16 e;
     s32 cur;
     Menu *p;
@@ -184,10 +210,10 @@ s32 func_800AA508(Menu *m) {
                 cur = 0xD;
                 D_800E7934 = 0;
                 if (D_80038A90 == 0xD) {
-                    func_800B1484(0xD, -1);
+                    setUpSelectPage(0xD, -1);
                     D_80038A90 = 0xE;
                 }
-                func_800B1484(0xE, 1);
+                setUpSelectPage(0xE, 1);
             } else if (D_8007EF30.pl[D_8007FC30].f4C != D_8007EF30.f10) {
                 D_800E7934 = 1;
                 if (p == m) {
@@ -200,7 +226,7 @@ s32 func_800AA508(Menu *m) {
                 cur = D_80038A90;
             }
         } else {
-            func_800B1484(0xD, 0);
+            setUpSelectPage(0xD, 0);
             cur = 0xD;
             if (D_8007EF30.mode & 0x8000) {
                 for (i = 1; i < 8; i++) {
@@ -249,7 +275,7 @@ s32 func_800AA508(Menu *m) {
         } else if (D_8007EF30.pl[D_8007FC30].f4E > 0) {
             D_8007EF30.pl[D_8007FC30].f4E = -D_8007EF30.pl[D_8007FC30].f4E;
         }
-        func_800B1484(cur, 0);
+        setUpSelectPage(cur, 0);
         func_800A9210(D_800E7934);
         p->cur = D_8007EF30.fE + 1;
         p->el[10].f22 = p->el[p->cur].f22;

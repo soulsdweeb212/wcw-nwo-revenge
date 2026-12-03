@@ -168,7 +168,7 @@ void func_800AD970(Menu *);
 s32 func_800AF3A8(void);
 s32 func_800A9C80(s32, s32, s32);
 s32 func_800A946C(s32);
-s32 func_800AE680(void);
+s32 updateButtonSetupScreen(void);
 s32 func_800B20A4(void);
 s32 func_800B469C(void);
 s32 func_800A9610(s32);
@@ -177,10 +177,10 @@ s32 func_800AB3AC(Menu *, s32);
 s32 func_800A9780(void);
 void func_800B5300(s32);
 void func_8000DEE4(s32);
-s32 func_800AA508(Menu *);
+s32 goBackToPreviousMenu(Menu *);
 void func_800B511C(s32);
 void func_800AD840(void);
-void func_800B1484(s32, s32);
+void setUpSelectPage(s32, s32);
 void func_800B0408(void);
 void func_800ADFE4(void);
 void func_8000333C(s32);
@@ -524,7 +524,7 @@ void func_800AC144(void) {
         }
         break;
     case 0xA:
-        r = func_800AE680();
+        r = updateButtonSetupScreen();
         break;
     case 0x12:
         r = func_800B20A4();
@@ -687,7 +687,7 @@ void func_800AC144(void) {
     }
     if (r == 0x200) {
         if (D_800E7CB8 > 0) {
-            r = func_800AA508(m);
+            r = goBackToPreviousMenu(m);
             m = &D_800E8230[D_80038A90];
             /* do-while(0) placeholder: its loop notes are a scheduling barrier, so
                `move s1,v0` fills the D_80038A90 load delay (letting the index math
@@ -721,7 +721,7 @@ void func_800AC144(void) {
 #else
                 D_8007EF30.f2C = &lookupSubTables[D_8007EF30.f10];
 #endif
-                func_800B1484(r, 0);
+                setUpSelectPage(r, 0);
                 if (D_80038A90 != 0xD && D_80038A90 != 0xE) {
 #ifdef TARGET_PC
                     D_800E8230[20].el[3].f20 = D_8007FC30 | 0x1200; /* PC: by name (see above) */

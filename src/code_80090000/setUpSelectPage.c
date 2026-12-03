@@ -1,9 +1,25 @@
 /* @header
- * func_800B1484
+ * setUpSelectPage  (originally func_800B1484)
  * VRAM 0x800B1484 | ROM 0x5DBF4 | size 0x264
- * asm: asm/nonmatchings/code_80090000/func_800B1484.s
+ * asm: asm/nonmatchings/code_80090000/setUpSelectPage.s
  */
 #include "common.h"
+
+/* setUpSelectPage: gets select-page menu n (13 or 14) ready. The select screen keeps two menus with the same 11
+ * elements (fillSelectPagePlaces lists them): when the player changes page, one slides out and the other slides in with
+ * the new page, and D_80038A90 says which one is in use. m says what to do:
+ * - m < 0, the page leaves: its 11 elements are made transparent (alpha 0), the menu gets the slide offset 0x88 and
+ *   the slide speed 0x10, and the cursor goes back to the first place.
+ * - m > 0, the page arrives: the cursor keeps the place it had on the other menu, the menu's offset and speed are set
+ *   to 0, fillSelectPagePlaces fills the places, and each shown place is drawn opaque, or half transparent for a
+ *   wrestler with no costume left (flag 0x40).
+ * - m == 0, the same page is drawn again (after going back, or a change of player): the list position D_8007EF30 + 0xE
+ *   is kept below the page's count, the cursor goes to that place (position + 1) and the places are filled again.
+ * Then, if the cursor is on a place it cannot stand on (hidden or half shown), it moves up to the nearest one it can
+ * (func_800AAB64). Element 0 draws the page's logo (0x5300 + the page), the costume of the wrestler under the cursor
+ * goes to D_8007EF30 + 0x12, and element 10, the picture, takes that wrestler's id; it starts hidden. On arrival
+ * D_800E7B58 gets -0x30 for menu 13 or 0x30 for menu 14, the same values func_800A946C gives it for the direction of
+ * a page change. */
 
 #ifdef TARGET_PC
 /* PC: the menus and their elements hold addresses, so they are common.h's Nw2Menu and Nw2MenuEl, which these views
@@ -80,10 +96,10 @@ typedef struct {
 extern Game D_8007EF30;
 extern Menu D_800E8230[];
 extern s32 D_800E7B58;
-void func_800B1298(s32);
+void fillSelectPagePlaces(s32);
 s32 func_800AAB64(Menu *, s32);
 
-void func_800B1484(s32 n, s32 m) {
+void setUpSelectPage(s32 n, s32 m) {
     Menu *mn = &D_800E8230[n];
     El *el, *p;
     s32 i, c;
@@ -107,7 +123,7 @@ void func_800B1484(s32 n, s32 m) {
             }
             mn->s = 0;
             mn->e = 0;
-            func_800B1298(n);
+            fillSelectPagePlaces(n);
             for (i = 0, p = mn->el; i < 11; i++, p++) {
                 if (!(p->flags & 1)) {
                     if (p->flags & 0x40) {
@@ -133,7 +149,7 @@ void func_800B1484(s32 n, s32 m) {
 #endif
             }
             mn->cur = (u16)D_8007EF30.fE + 1;
-            func_800B1298(n);
+            fillSelectPagePlaces(n);
         }
         if (mn->el[mn->cur].flags & 0x2053) {
             mn->cur = func_800AAB64(mn, 0x800);

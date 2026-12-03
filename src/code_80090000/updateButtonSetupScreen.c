@@ -1,9 +1,23 @@
 /* @header
- * func_800AE680
+ * updateButtonSetupScreen  (originally func_800AE680)
  * VRAM 0x800AE680 | ROM 0x5ADF0 | size 0x3FC
- * asm: asm/nonmatchings/code_80090000/func_800AE680.s
+ * asm: asm/nonmatchings/code_80090000/updateButtonSetupScreen.s
  */
 #include "common.h"
+
+/* updateButtonSetupScreen: runs one frame of the screen where up to four players choose which button does which
+ * action (menu 10, one element per controller; func_800AC144 calls it while menu 10 is current, and func_800AE5C4
+ * opens it with every cursor on the exit row). Each player has a cursor (D_800E7BF0[i]) on 10 rows: on row 0, A puts
+ * the default layout back (func_800A8F98 copies D_800CCB04); row 1 is the exit; rows 2 to 9 are the 8 actions. Up
+ * and down (D_800EA0C8) move the cursor, wrapping round. On an action row, pressing A, B, L, R, C-up, C-down, C-left or
+ * C-right gives that button to the action, and the action that had the button takes the old one, so no button is
+ * used twice. The layouts are 8 bytes per player in D_8007E8C0 + 0x48 (9 bytes apart; the view below calls them
+ * name). Start, or B on row 0, sends the cursor to the exit row. A player with no controller (from D_800D5F1C on)
+ * counts as finished. Each player whose screen changed gets its 11 lines of text rebuilt in D_800E9F98[i] (the
+ * loop of 11 here is that text, not a menu's elements). When every player is on the exit row and one presses A, B
+ * or Start, all four layouts are written to the menus' copy of the save (D_800DCFB8; func_800BAC58, 4 bits per
+ * button), func_800B9F18 writes the options there too, and the answer 0x200 goes back to the previous menu
+ * (goBackToPreviousMenu). */
 
 #ifdef TARGET_PC
 /* PC: the menus and their elements hold addresses, so they are common.h's Nw2Menu and Nw2MenuEl, which El follows
@@ -35,7 +49,7 @@ void func_800A8F98(s32);
 void func_800BAC58(u8 *, s32);
 void func_800B9F18(void);
 
-s32 func_800AE680(void) {
+s32 updateButtonSetupScreen(void) {
     s32 ret;
     El *e;
     s32 left = 4;

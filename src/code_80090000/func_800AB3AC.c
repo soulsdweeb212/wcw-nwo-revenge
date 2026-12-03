@@ -115,7 +115,7 @@ s32 func_800AFEF0(s32);
 s32 func_800A9610(s32);
 s32 func_800B4DA0(s32);
 s32 func_800B4EFC(void);
-void func_800B1484(s32, s32);
+void setUpSelectPage(s32, s32);
 void func_800A9210(s32);
 void func_800B4E18(void);
 s32 func_800BA058(void);
@@ -123,7 +123,7 @@ s32 func_800BA4B4(void);
 void func_800AD840(void);
 s32 func_800BB360(void);
 s32 func_800AAC2C(s32);
-s32 func_800AA508(Menu *);
+s32 goBackToPreviousMenu(Menu *);
 
 static inline s32 taken(s32 a, s32 i) {
     s32 j;
@@ -393,8 +393,8 @@ s32 func_800AB3AC(Menu *m, s32 ev) {
             if (D_800E7CB8 > 0) {
                 D_800E7CB8--;
             }
-            D_800E9F90 = func_800AA508(m);
-            func_800B1484(D_800E9F90, 0);
+            D_800E9F90 = goBackToPreviousMenu(m);
+            setUpSelectPage(D_800E9F90, 0);
             D_800E7934 = 0;
             if (D_800E9F90 == 0xD) {
                 x = 0x30;

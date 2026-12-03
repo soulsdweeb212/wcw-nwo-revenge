@@ -12653,8 +12653,8 @@
       }
     },
     {
-      "name": "code_80090000/func_800AA508",
-      "target_path": "build/asm/nonmatchings/code_80090000/func_800AA508.o",
+      "name": "code_80090000/goBackToPreviousMenu",
+      "target_path": "build/asm/nonmatchings/code_80090000/goBackToPreviousMenu.o",
       "metadata": {
         "complete": false,
         "source_path": null
@@ -12829,8 +12829,8 @@
       }
     },
     {
-      "name": "code_80090000/func_800AE680",
-      "target_path": "build/asm/nonmatchings/code_80090000/func_800AE680.o",
+      "name": "code_80090000/updateButtonSetupScreen",
+      "target_path": "build/asm/nonmatchings/code_80090000/updateButtonSetupScreen.o",
       "metadata": {
         "complete": false,
         "source_path": null
@@ -12965,16 +12965,16 @@
       }
     },
     {
-      "name": "code_80090000/func_800B1298",
-      "target_path": "build/asm/nonmatchings/code_80090000/func_800B1298.o",
+      "name": "code_80090000/fillSelectPagePlaces",
+      "target_path": "build/asm/nonmatchings/code_80090000/fillSelectPagePlaces.o",
       "metadata": {
         "complete": false,
         "source_path": null
       }
     },
     {
-      "name": "code_80090000/func_800B1484",
-      "target_path": "build/asm/nonmatchings/code_80090000/func_800B1484.o",
+      "name": "code_80090000/setUpSelectPage",
+      "target_path": "build/asm/nonmatchings/code_80090000/setUpSelectPage.o",
       "metadata": {
         "complete": false,
         "source_path": null

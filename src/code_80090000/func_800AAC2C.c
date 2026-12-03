@@ -55,7 +55,7 @@ void func_800B0774(void);
 void func_800AEF28(s32);
 void func_800AFEF0(s32);
 void func_800AEB68(void);
-void func_800B1484(s32, s32);
+void setUpSelectPage(s32, s32);
 
 s32 func_800AAC2C(s32 a) {
     s32 r = D_80038A90;
@@ -112,8 +112,8 @@ s32 func_800AAC2C(s32 a) {
         if (old != D_800EA31C) {
             D_800E7934 = 0;
             if (D_80038A90 == 0xE) {
-                func_800B1484(0xE, -1);
-                func_800B1484(0xD, 1);
+                setUpSelectPage(0xE, -1);
+                setUpSelectPage(0xD, 1);
                 D_80038A90 = 0xD;
             }
             if (r == 0xD) {
@@ -125,8 +125,8 @@ s32 func_800AAC2C(s32 a) {
             if (r == 0xD) {
                 r = 0xE;
             } else if (r != 0xE) {
-                func_800B1484(0xE, -1);
-                func_800B1484(0xD, 1);
+                setUpSelectPage(0xE, -1);
+                setUpSelectPage(0xD, 1);
                 D_80038A90 = 0xD;
             }
         }

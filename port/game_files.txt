@@ -4,6 +4,7 @@ src/code_80090000/emitFullscreenOverlay99908.c
 src/code_80090000/emitSpriteCommand.c
 src/code_80090000/emitTiledSprite98060.c
 src/code_80090000/emitTypewriterCaption.c
+src/code_80090000/fillSelectPagePlaces.c
 src/code_80090000/findOrAddCacheEntryRaw.c
 src/code_80090000/func_80090000.c
 src/code_80090000/func_8009001C.c
@@ -125,7 +126,6 @@ src/code_80090000/func_800AA070.c
 src/code_80090000/func_800AA0D8.c
 src/code_80090000/func_800AA100.c
 src/code_80090000/func_800AA1E0.c
-src/code_80090000/func_800AA508.c
 src/code_80090000/func_800AAB64.c
 src/code_80090000/func_800AAC2C.c
 src/code_80090000/func_800AAF5C.c
@@ -145,7 +145,6 @@ src/code_80090000/func_800AE124.c
 src/code_80090000/func_800AE1E4.c
 src/code_80090000/func_800AE2C8.c
 src/code_80090000/func_800AE5C4.c
-src/code_80090000/func_800AE680.c
 src/code_80090000/func_800AEA7C.c
 src/code_80090000/func_800AEB68.c
 src/code_80090000/func_800AEF28.c
@@ -162,8 +161,6 @@ src/code_80090000/func_800B0DD4.c
 src/code_80090000/func_800B0EC4.c
 src/code_80090000/func_800B0F08.c
 src/code_80090000/func_800B11BC.c
-src/code_80090000/func_800B1298.c
-src/code_80090000/func_800B1484.c
 src/code_80090000/func_800B16F0.c
 src/code_80090000/func_800B19A0.c
 src/code_80090000/func_800B1D04.c
@@ -296,9 +293,12 @@ src/code_80090000/func_800C55B0.c
 src/code_80090000/func_800C5718.c
 src/code_80090000/func_800C594C.c
 src/code_80090000/getJoinedNamePair.c
+src/code_80090000/goBackToPreviousMenu.c
 src/code_80090000/initPairedTransformNodes.c
 src/code_80090000/loadResourceTexture4b.c
 src/code_80090000/relinkEntityList.c
+src/code_80090000/setUpSelectPage.c
+src/code_80090000/updateButtonSetupScreen.c
 src/code_8009D7A0/advanceAttackAction.c
 src/code_8009D7A0/advanceCarryAction.c
 src/code_8009D7A0/advanceCheckAction.c

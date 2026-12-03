@@ -1,9 +1,19 @@
 /* @header
- * func_800B1298
+ * fillSelectPagePlaces  (originally func_800B1298)
  * VRAM 0x800B1298 | ROM 0x5DA08 | size 0x1EC
- * asm: asm/nonmatchings/code_80090000/func_800B1298.s
+ * asm: asm/nonmatchings/code_80090000/fillSelectPagePlaces.s
  */
 #include "common.h"
+
+/* fillSelectPagePlaces: writes the wrestlers of the current select page into menu n (13 or 14; the two take turns as
+ * the pages slide in and out, see setUpSelectPage). A select page's menu has 11 elements: element 0 is the page's logo,
+ * elements 1 to 9 are the nine name places, one under the other, and element 10 is the picture of the wrestler under
+ * the cursor. The page's list is the name table that D_8007EF30 + 0x2C points at (func_800A946C, goBackToPreviousMenu).
+ * Going through the list in order, it skips a hidden wrestler whose unlock bit (D_8007EF30[0x14C]) is clear, and gives
+ * the next place the wrestler's character id (f22) and what the place draws (f20: 0x5000, the list position times 16,
+ * and the costume shown). A wrestler whose every costume another player has already taken (func_800A9B90 returns -1)
+ * is drawn half shown (flag 0x40, which the cursor skips), in the costume of the player who has it. It stops at 9
+ * places and hides the places left over (flag 1). */
 
 #ifdef TARGET_PC
 /* PC: W is a menu element and D_800E8244 the N64's label of D_800E8230[0].el (T steps through the menus by 0x138):
@@ -52,7 +62,7 @@ static inline s32 ok(s32 x) {
     return -1;
 }
 
-void func_800B1298(s32 n) {
+void fillSelectPagePlaces(s32 n) {
 #ifdef TARGET_PC
     W *t = (W *)D_800E8230[n].el; /* PC: by name (see above) */
 #else
