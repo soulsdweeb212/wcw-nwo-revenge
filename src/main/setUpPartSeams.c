@@ -85,29 +85,34 @@ void *func_8000160C(void *arg0);
 extern Node5014 *func_8000160C();
 #endif
 
+/* setWorkBlockVertices: makes `block` a mesh work block (kind 1) for one group of a part's vertices: `count` of the
+ * record's vertices (`vertices`, 16 bytes each) from vertex `start` on. The drawing code (func_80002454) loads them
+ * into the vertex slots from `start` on, moved by the matrix of the block's owner, and the part's triangles, which
+ * name the slots, join them to the vertices that the part's other blocks move. Node5014's w and h are the block's
+ * count and start (Nw2SceneWork). A group with no vertices (count 0) leaves the block nothing to load. */
 #ifdef TARGET_PC
 /* PC: as on the N64; the vertices go into the block's data as a handle (see Node5014 above). */
-static inline void func_80005014_set(Node5014 *n, s16 w, s16 h, u8 *base)
+static inline void setWorkBlockVertices(Node5014 *block, s16 count, s16 start, u8 *vertices)
 {
-    n->type = 1;
-    n->w = w;
-    n->h = h;
-    if (w != 0) {
-        n->data = PTR_TO_SLOT(base + h * 16);
+    block->type = 1;
+    block->w = count;
+    block->h = start;
+    if (count != 0) {
+        block->data = PTR_TO_SLOT(vertices + start * 16);
     } else {
-        n->data = 0;
+        block->data = 0;
     }
 }
 #else
-static inline void func_80005014_set(Node5014 *n, s16 w, s16 h, u8 *base)
+static inline void setWorkBlockVertices(Node5014 *block, s16 count, s16 start, u8 *vertices)
 {
-    n->type = 1;
-    n->w = w;
-    n->h = h;
-    if (w != 0) {
-        n->data = base + h * 16;
+    block->type = 1;
+    block->w = count;
+    block->h = start;
+    if (count != 0) {
+        block->data = vertices + start * 16;
     } else {
-        n->data = 0;
+        block->data = 0;
     }
 }
 #endif
@@ -133,23 +138,23 @@ void setUpPartSeams(void *obj, void *rec, void *ownerA, void *ownerB)
     }
     cur = first;
     cur->next = 0;
-    func_80005014_set(cur, arg1->total - (arg1->a + arg1->b), arg1->a + arg1->b, arg1->base);
+    setWorkBlockVertices(cur, arg1->total - (arg1->a + arg1->b), arg1->a + arg1->b, arg1->base);
     if (arg1->a > 0) {
         cur->next = PTR_TO_SLOT(arg1->na);
         cur = SLOT_TO_PTR(cur->next);
         arg1->na->owner = PTR_TO_SLOT(ownerA);
-        func_80005014_set(arg1->na, arg1->a, arg1->b, arg1->base);
+        setWorkBlockVertices(arg1->na, arg1->a, arg1->b, arg1->base);
     } else {
-        func_80005014_set(arg1->na, 0, 0, arg1->base);
+        setWorkBlockVertices(arg1->na, 0, 0, arg1->base);
     }
     cur->next = 0;
     if (arg1->b > 0) {
         cur->next = PTR_TO_SLOT(arg1->nb);
         cur = SLOT_TO_PTR(cur->next);
         arg1->nb->owner = PTR_TO_SLOT(ownerB);
-        func_80005014_set(arg1->nb, arg1->b, 0, arg1->base);
+        setWorkBlockVertices(arg1->nb, arg1->b, 0, arg1->base);
     } else {
-        func_80005014_set(arg1->nb, 0, 0, arg1->base);
+        setWorkBlockVertices(arg1->nb, 0, 0, arg1->base);
     }
     cur->next = 0;
 }
@@ -167,23 +172,23 @@ void setUpPartSeams(u8 *arg0, Desc5014 *arg1, s32 arg2, s32 arg3)
     }
     cur = first;
     cur->next = NULL;
-    func_80005014_set(cur, arg1->total - (arg1->a + arg1->b), arg1->a + arg1->b, arg1->base);
+    setWorkBlockVertices(cur, arg1->total - (arg1->a + arg1->b), arg1->a + arg1->b, arg1->base);
     if (arg1->a > 0) {
         cur->next = arg1->na;
         cur = cur->next;
         arg1->na->owner = arg2;
-        func_80005014_set(arg1->na, arg1->a, arg1->b, arg1->base);
+        setWorkBlockVertices(arg1->na, arg1->a, arg1->b, arg1->base);
     } else {
-        func_80005014_set(arg1->na, 0, 0, arg1->base);
+        setWorkBlockVertices(arg1->na, 0, 0, arg1->base);
     }
     cur->next = NULL;
     if (arg1->b > 0) {
         cur->next = arg1->nb;
         cur = cur->next;
         arg1->nb->owner = arg3;
-        func_80005014_set(arg1->nb, arg1->b, 0, arg1->base);
+        setWorkBlockVertices(arg1->nb, arg1->b, 0, arg1->base);
     } else {
-        func_80005014_set(arg1->nb, 0, 0, arg1->base);
+        setWorkBlockVertices(arg1->nb, 0, 0, arg1->base);
     }
     cur->next = NULL;
 }
