@@ -32,7 +32,7 @@ extern s32 D_800E3CA0[];
 extern s32 D_80038AA8;
 extern s16 D_800EB476;
 
-void func_800BA770(s8, s16, s32);
+void setUpWrestlerRecord(s8, s16, s32);
 void func_800E1920(void *, s32);
 void func_8000DB90(s32, s32);
 void func_800D3890(void *, void *, void *);
@@ -44,7 +44,7 @@ void func_800BAC30(void)
 
     for (i = 0; i < 4; i++)
     {
-        func_800BA770(i, D_800FACEA[i], 0);
+        setUpWrestlerRecord(i, D_800FACEA[i], 0);
         if (D_8007E280 & D_800E39A8[i])
         {
             D_800F9D10[i].flags |= WR_FLAG_CPU;

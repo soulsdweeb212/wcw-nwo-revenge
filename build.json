@@ -13117,12 +13117,12 @@
    "own": {}
   },
   {
-   "name": "func_800BA770",
+   "name": "setUpWrestlerRecord",
    "seg": "code_8009D7A0",
    "vram": 2148247408,
    "rom": 711696,
-   "asm": "asm/nonmatchings/code_8009D7A0/func_800BA770.s",
-   "c": "src/code_8009D7A0/func_800BA770.c",
+   "asm": "asm/nonmatchings/code_8009D7A0/setUpWrestlerRecord.s",
+   "c": "src/code_8009D7A0/setUpWrestlerRecord.c",
    "own": {}
   },
   {
@@ -14836,12 +14836,12 @@
    }
   },
   {
-   "name": "func_800D4D44",
+   "name": "pickStanceAnimation",
    "seg": "code_800BBA00",
    "vram": 2148355396,
    "rom": 819684,
-   "asm": "asm/nonmatchings/code_800BBA00/func_800D4D44.s",
-   "c": "src/code_800BBA00/func_800D4D44.c",
+   "asm": "asm/nonmatchings/code_800BBA00/pickStanceAnimation.s",
+   "c": "src/code_800BBA00/pickStanceAnimation.c",
    "own": {
     ".rodata": 2148429000
    }

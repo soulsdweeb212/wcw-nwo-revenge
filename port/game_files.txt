@@ -569,7 +569,6 @@ src/code_8009D7A0/func_800B9730.c
 src/code_8009D7A0/func_800B9D60.c
 src/code_8009D7A0/func_800BA578.c
 src/code_8009D7A0/func_800BA6A8.c
-src/code_8009D7A0/func_800BA770.c
 src/code_8009D7A0/func_800BAC30.c
 src/code_8009D7A0/getXZDirectionQuadrant.c
 src/code_8009D7A0/isEntityActionEligible.c
@@ -582,6 +581,7 @@ src/code_8009D7A0/runCpuAi.c
 src/code_8009D7A0/runMatchPhaseStateMachine.c
 src/code_8009D7A0/selectActionVariant.c
 src/code_8009D7A0/selectActionVariantLevel.c
+src/code_8009D7A0/setUpWrestlerRecord.c
 src/code_8009D7A0/switchTargetOpponent.c
 src/code_8009D7A0/translateEntityByActionQuadrant.c
 src/code_8009D7A0/tryReverseOpponentMove.c
@@ -748,7 +748,6 @@ src/code_800BBA00/func_800D43DC.c
 src/code_800BBA00/func_800D4AD0.c
 src/code_800BBA00/func_800D4B10.c
 src/code_800BBA00/func_800D4CC4.c
-src/code_800BBA00/func_800D4D44.c
 src/code_800BBA00/func_800D5438.c
 src/code_800BBA00/func_800D548C.c
 src/code_800BBA00/func_800D54A0.c
@@ -805,6 +804,7 @@ src/code_800BBA00/getRingBoundaryPointAlongHeading.c
 src/code_800BBA00/getSpiritMeterDisplay.c
 src/code_800BBA00/isEntityActionAllowedC2870.c
 src/code_800BBA00/pickPostMatchFocusSlot.c
+src/code_800BBA00/pickStanceAnimation.c
 src/code_800BBA00/remapControllerButtons.c
 src/code_800BBA00/runGrappleAttempt.c
 src/code_800BBA00/runRingClimb.c

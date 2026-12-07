@@ -38,7 +38,7 @@ and "DDP". Two characters change name with their variant: Kanyon (`0x404`) is "M
 
 ## Managers and valets
 
-A manager or valet is not a wrestler. Its profile has bit `0x20000000000` in the word at `+0x38`, which `func_800BA770`
+A manager or valet is not a wrestler. Its profile has bit `0x20000000000` in the word at `+0x38`, which `setUpWrestlerRecord`
 turns into the wrestler flag `0x1` at the start of a match. With that flag it cannot grapple or block, it starts on the
 floor (`func_800BAC30`), and other code treats it as a ringside companion (`func_800A9D5C`, for one). The move tables
 checked (`0x801`, `0x901`, `0x903`, `0x905`) have strikes but no grapple moves. All managers carry the bit, and the

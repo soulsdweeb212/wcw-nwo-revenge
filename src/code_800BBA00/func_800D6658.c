@@ -27,8 +27,8 @@ void func_800D2B64(void *, f32, s32, s32);
 #endif
 void func_800D3890(void *, void *, void *);
 void func_800D427C(Wrestler *, s32, s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(Wrestler *, s32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(Wrestler *, s32, f32);
 #endif
 f32 func_800D63F0(Wrestler *, void *, s32);
 #ifdef TARGET_PC
@@ -59,20 +59,20 @@ static inline s16 chooseDirection(s16 q, u16 mask) {
 }
 
 /* Directional movement step of w (other = its opponent) for the direction bits arg2 & 0xF00 (0x800 +Z, 0x100 +X,
- * 0x400 -Z, 0x200 -X), mode arg3, timer arg4 passed on to func_800D4D44.
+ * 0x400 -Z, 0x200 -X), mode arg3, timer arg4 passed on to pickStanceAnimation.
  * - On the apron (WR_FLAG_ON_APRON): move by the func_800D63F0 speed along the pressed axes, start animation
  *   0x1081 when chooseDirection(ringSide, arg2) is 0, else 0x108D, then push apart (func_800D25D0).
  * - Elsewhere: per axis take res[0] (func_800D63F0 X value) when moving toward the opponent's pelvis and res[2]
  *   otherwise, scale by D_800E6D60 when the func_800D7A68 group of arg2 is even (diagonals 0x900/0x500/0x600/0xA00
  *   and unlisted combinations) and by D_800E6D68 in mode 1. With flags bit 0x800000000 set: if the heading is
  *   within 0x100 of the D_800E3CFC[group] direction and the opponent is in state 0x2D, scale by D_800E6D70 and
- *   move both wrestlers; otherwise clear the bit, move w and start the func_800D4D44(w, 0, timer) animation.
+ *   move both wrestlers; otherwise clear the bit, move w and start the pickStanceAnimation(w, 0, timer) animation.
  *   Without the bit: move w and, in mode 0 only, push apart; if the wrestler pushed against is the opponent, the
  *   opponent is in state 0x2D, flags bit 1 << 48 is clear, w faces the opponent's pelvis within 0x17 and the
  *   heading is within 0x100 of D_800E3CFC[group], set bit 0x800000000; then start animation 0xE5F (bit set) or
- *   func_800D4D44(w, 0, timer), with mode 3.
+ *   pickStanceAnimation(w, 0, timer), with mode 3.
  * - No direction pressed: clear bit 0x800000000, func_800DECAC(w, 0, 0, 0) (only zeroes D_800F98D0[id]), push
- *   apart, and in mode 0 start 0x1081 (apron) or func_800D4D44(w, 1, timer).
+ *   apart, and in mode 0 start 0x1081 (apron) or pickStanceAnimation(w, 1, timer).
  * Finally func_800D2B64(w, 1.0f, 0, 2). Declared void, but some callers use the value func_800D2B64 leaves in v0. */
 #ifdef TARGET_PC
 /* PC: the callers use a result (func_800C16BC, func_800C17D8, func_800C18D4 and func_8009DD60 declare it to return
@@ -150,7 +150,7 @@ void func_800D6658(Wrestler *w, Wrestler *other, u16 arg2, s32 arg3, f32 arg4) {
                     /* raw access: a member store is scheduled differently */
                     *(u64 *)(u8 *)&w->flags &= ~0x800000000ULL;
                     moveAll(w, off);
-                    func_800D427C(w, func_800D4D44(w, 0, arg4), 1);
+                    func_800D427C(w, pickStanceAnimation(w, 0, arg4), 1);
                 }
             } else {
                 moveAll(w, off);
@@ -170,7 +170,7 @@ void func_800D6658(Wrestler *w, Wrestler *other, u16 arg2, s32 arg3, f32 arg4) {
                         }
                     }
                     if (w->flags & 0x800000000ULL) func_800D427C(w, 0xE5F, 3);
-                    else func_800D427C(w, func_800D4D44(w, 0, arg4), 3);
+                    else func_800D427C(w, pickStanceAnimation(w, 0, arg4), 3);
                 }
             }
         }
@@ -180,7 +180,7 @@ void func_800D6658(Wrestler *w, Wrestler *other, u16 arg2, s32 arg3, f32 arg4) {
         func_800D25D0(w, 4.0f);
         if ((s16)arg3 == 0) {
             if (w->flags & WR_FLAG_ON_APRON) func_800D427C(w, 0x1081, 0);
-            else func_800D427C(w, func_800D4D44(w, 1, arg4), 3);
+            else func_800D427C(w, pickStanceAnimation(w, 1, arg4), 3);
         }
     }
 #ifdef TARGET_PC

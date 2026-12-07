@@ -6,8 +6,8 @@
 #include "common.h"
 
 #ifdef TARGET_PC
-/* PC: D_800F9B0C is a float (the distance to the opponent), and func_800D4D44's third parameter is a float (its
- * definition: s32 func_800D4D44(Wrestler *, s16, f32)). The N64 code reads the float's bits as an s32 and passes them
+/* PC: D_800F9B0C is a float (the distance to the opponent), and pickStanceAnimation's third parameter is a float (its
+ * definition: s32 pickStanceAnimation(Wrestler *, s16, f32)). The N64 code reads the float's bits as an s32 and passes them
  * in an integer register, where the N64 callee reads them as a float. On the PC an s32 argument would be converted to
  * a float of another value (100.0f's bits would arrive as 1120403456.0f), so the PC declares it f32. */
 extern f32 D_800F9B0C;
@@ -27,8 +27,8 @@ s16 findNearbyCornerPost(void *, s32, s32);
 s32 func_800D35B0(s32, s32);
 void func_800D3890(void *, f32 *, void *);
 void func_800D427C(void *, s16, s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(void *, s32, s32);
 #endif
 void func_800E212C(void *);
 f32 func_800D63F0(void *, void *, s32);
@@ -55,7 +55,7 @@ void func_800C1DCC(void) {
     func_800BF548(D_800FAF5C, 1);
     updateSpiritTimers(D_800FAF5C, D_800F9B00, 1);
     if (D_800FAF5C->flags & WR_FLAG_IN_RING) {
-        func_800D427C(D_800FAF5C, func_800D4D44(D_800FAF5C, 0, D_800F9B0C), 3);
+        func_800D427C(D_800FAF5C, pickStanceAnimation(D_800FAF5C, 0, D_800F9B0C), 3);
         q = getXZDirectionQuadrant(&D_800FAF5C->jointA[1].x);
         if (D_800FAF5C->flags & WR_FLAG_TEAM_B) {
             s0 = 0;
@@ -92,7 +92,7 @@ void func_800C1DCC(void) {
             return;
         }
         if (D_800FAF5C->flags & WR_FLAG_ON_FLOOR) {
-            func_800D427C(D_800FAF5C, func_800D4D44(D_800FAF5C, 0, D_800F9B0C), 3);
+            func_800D427C(D_800FAF5C, pickStanceAnimation(D_800FAF5C, 0, D_800F9B0C), 3);
             dir = getXZDirectionQuadrant(&D_800FAF5C->x);
             if (D_800FAF5C->flags & WR_FLAG_TEAM_B) {
                 switch ((s16)dir) {

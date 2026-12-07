@@ -41,7 +41,7 @@ running game yet.
   - the wrestler's move table, used through `+0x384`/`+0x386`;
   - a third block, not traced.
 
-  Then `func_800BA770` fills the record: spirit 50, Y 90, links cleared, and health plus body parts carried over from
+  Then `setUpWrestlerRecord` fills the record: spirit 50, Y 90, links cleared, and health plus body parts carried over from
   the previous match. `func_800BAC30` places the wrestlers by match type, sets CPU control, the team bit, the opponent
   (`+0x353`) and the partner (`+0x355`), and turns everyone to face their opponent.
 - **Every tick (1/30 s).** `func_800BBA00` runs the match:

@@ -122,7 +122,7 @@ s32 func_800D36E8(f32 x, f32 y);                                     /* func_800
 void func_800D37C0(s32 arg0, f32 arg1, void *arg2);                  /* func_800D37C0.c */
 s32 func_800D3B24(void *arg0, void *arg1, f32 arg2, void *arg3);     /* func_800D3B24.c */
 u16 getEntityPairFacingFlags(Wrestler *a, Wrestler *b);              /* getEntityPairFacingFlags.c */
-s32 func_800D4D44(Wrestler *w, s16 action, f32 timer);               /* func_800D4D44.c */
+s32 pickStanceAnimation(Wrestler *w, s16 action, f32 distance);               /* pickStanceAnimation.c */
 s16 func_800D5438(Wrestler *w, s32 arg1);                            /* func_800D5438.c */
 s32 func_800D6610(Wrestler *w, s32 arg1);                            /* func_800D6610.c, PC definition */
 s32 func_800D6658(Wrestler *w, Wrestler *other, u16 arg2, s32 arg3,

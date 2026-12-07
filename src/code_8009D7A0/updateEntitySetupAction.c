@@ -7,8 +7,8 @@
 
 void func_800D4270(void *);
 void func_800D427C(void *,s16,s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(void *,s32,f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(void *,s32,f32);
 #endif
 #ifdef TARGET_PC
 /* PC: the parameter and return types of the definitions (docs/port.md, "Prototypes on PC"). */
@@ -39,7 +39,7 @@ void updateEntitySetupAction(void) {
     case 0:
         func_800D4270(D_800EB408);
         if (D_800EB408->flags&WR_FLAG_ON_APRON) func_800D427C(D_800EB408,0x1081,0);
-        else func_800D427C(D_800EB408,func_800D4D44(D_800EB408,1,400.0f),0);
+        else func_800D427C(D_800EB408,pickStanceAnimation(D_800EB408,1,400.0f),0);
         if (D_800EB408->flags&0x4000000000000ULL) func_8000B728(D_800EB408->id);
         if (D_800EB408->flags&0x400000000ULL) func_8000C784(D_800EB408->id);
         D_800EB408->step++;

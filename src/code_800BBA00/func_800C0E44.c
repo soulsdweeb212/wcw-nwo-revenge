@@ -6,8 +6,8 @@
 #include "common.h"
 
 #ifdef TARGET_PC
-/* PC: D_800F9B0C is a float (the distance to the opponent), and func_800D4D44's third parameter is a float (its
- * definition: s32 func_800D4D44(Wrestler *, s16, f32)). The N64 code reads the float's bits as an s32 and passes them
+/* PC: D_800F9B0C is a float (the distance to the opponent), and pickStanceAnimation's third parameter is a float (its
+ * definition: s32 pickStanceAnimation(Wrestler *, s16, f32)). The N64 code reads the float's bits as an s32 and passes them
  * in an integer register, where the N64 callee reads them as a float. On the PC an s32 argument would be converted to
  * a float of another value (100.0f's bits would arrive as 1120403456.0f), so the PC declares it f32. */
 extern f32 D_800F9B0C;
@@ -16,8 +16,8 @@ extern s32 D_800F9B0C;
 #endif
 extern u16 D_800FABE6;
 void func_800D427C(Wrestler *, s32, s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s32 func_800D4D44(Wrestler *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s32 pickStanceAnimation(Wrestler *, s32, s32);
 #endif
 void func_800D7E80(Wrestler *, s32);
 s8 func_800D8D74(Wrestler *, s32);
@@ -48,7 +48,7 @@ void func_800C0E44(void) {
         } else {
             func_800E212C(D_800FAF5C);
         }
-        func_800D427C(D_800FAF5C, (s16)func_800D4D44(D_800FAF5C, 1, D_800F9B0C), 2);
+        func_800D427C(D_800FAF5C, (s16)pickStanceAnimation(D_800FAF5C, 1, D_800F9B0C), 2);
         func_800D7E80(D_800FAF5C, 0);
         D_800FAF5C->step++;
     case 1:

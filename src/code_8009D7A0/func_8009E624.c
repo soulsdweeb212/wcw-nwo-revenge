@@ -15,8 +15,8 @@ extern s32 D_800EB3E0[];
 void func_800E212C(void *);
 void translateEntityXZ(void *, void *);
 void func_800D427C(void *, s16, s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s32 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s32 pickStanceAnimation(void *, s32, s32);
 #endif
 s32 func_800D3684(s32, s32);
 s32 func_800D35B0(s32, s32);
@@ -61,7 +61,7 @@ void func_8009E624(void) {
         }
         {
             s32 s0 = (D_800EB408->flags & 0x80) ? 2 : 3;
-            func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 9, 0), s0);
+            func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 9, 0), s0);
         }
         D_800EB408->turnPerTick = func_800D3684(D_800EB3E0[D_800FADB8], D_800EB408->heading) / D_800EB408->animFramesLeft;
         D_800EB408->step++;
@@ -70,7 +70,7 @@ void func_8009E624(void) {
         if (D_800EB408->animFramesLeft <= 0) {
             D_800EB408->heading = D_800EB3E0[D_800FADB8];
             if (D_800EB408->flags & 0x80) {
-                func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 0xA, 0), 0);
+                func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 0xA, 0), 0);
                 translateEntityXZ(D_800EB408, D_800EB408->moveDelta);
                 func_800D2B64(D_800EB408, 1.0f, 0, 2);
             } else {
@@ -96,9 +96,9 @@ void func_8009E624(void) {
             break;
         }
         if (D_800EB408->flags & 0x80) {
-            func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 0xA, 0), 0);
+            func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 0xA, 0), 0);
         } else {
-            func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 0xA, 0), 1);
+            func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 0xA, 0), 1);
         }
         if (D_800EB408->moveMode & 8) {
             f32 d;
@@ -130,7 +130,7 @@ void func_8009E624(void) {
         {
             s32 s0;
             if (D_800EB408->flags & 0x80) s0 = 0; else s0 = 1;
-            func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 0xB, 0), s0);
+            func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 0xB, 0), s0);
         }
         if (func_800B5CA0(D_800EB408, D_800EB40C, D_800FABE6, D_800F9B0C)) {
             break;

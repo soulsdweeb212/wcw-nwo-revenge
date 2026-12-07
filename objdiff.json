@@ -9479,13 +9479,13 @@
       "base_path": "build/src/code_8009D7A0/func_800BA6A8.o"
     },
     {
-      "name": "code_8009D7A0/func_800BA770",
-      "target_path": "build/asm/nonmatchings/code_8009D7A0/func_800BA770.o",
+      "name": "code_8009D7A0/setUpWrestlerRecord",
+      "target_path": "build/asm/nonmatchings/code_8009D7A0/setUpWrestlerRecord.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8009D7A0/func_800BA770.c"
+        "source_path": "src/code_8009D7A0/setUpWrestlerRecord.c"
       },
-      "base_path": "build/src/code_8009D7A0/func_800BA770.o"
+      "base_path": "build/src/code_8009D7A0/setUpWrestlerRecord.o"
     },
     {
       "name": "code_800BBA00/func_800BBA00",
@@ -11104,13 +11104,13 @@
       "base_path": "build/src/code_800BBA00/func_800D4CC4.o"
     },
     {
-      "name": "code_800BBA00/func_800D4D44",
-      "target_path": "build/asm/nonmatchings/code_800BBA00/func_800D4D44.o",
+      "name": "code_800BBA00/pickStanceAnimation",
+      "target_path": "build/asm/nonmatchings/code_800BBA00/pickStanceAnimation.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800BBA00/func_800D4D44.c"
+        "source_path": "src/code_800BBA00/pickStanceAnimation.c"
       },
-      "base_path": "build/src/code_800BBA00/func_800D4D44.o"
+      "base_path": "build/src/code_800BBA00/pickStanceAnimation.o"
     },
     {
       "name": "code_800BBA00/func_800D5438",

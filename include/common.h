@@ -1384,7 +1384,7 @@ typedef struct {
 } Nw2RspTask;
 /* void osSpTaskLoad(Nw2RspTask *); declare locally for legacy sources. */
 
-/* Matched E27B4: s16 func_800D4D44(void *entity,s32 mode,f32 value);
+/* Matched E27B4: s16 pickStanceAnimation(void *entity,s32 mode,f32 value);
  * s8 func_800D8D74(void *entity,s32 mode); void func_800D7E80(void *,s32);
  * void func_800E1920(void *,s32). Keep declarations local for legacy callers.
  * E27B4 uses signed-byte D_800F99A0[D_800FADB8] to index 0x30-byte

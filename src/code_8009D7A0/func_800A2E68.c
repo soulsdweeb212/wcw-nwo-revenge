@@ -7,7 +7,7 @@
 
 extern s32 D_800F9B14;
 #ifdef TARGET_PC
-/* PC: D_800F9B0C is a float (the distance to the opponent), and func_800D4D44's third parameter is a float (on PC,
+/* PC: D_800F9B0C is a float (the distance to the opponent), and pickStanceAnimation's third parameter is a float (on PC,
  * port_decls.h declares it with its definition's types). The N64 code reads the float's bits as an s32 and passes
  * them in an integer register, where the N64 callee finds them. On PC an s32 would be converted by value into another
  * float, so the PC reads the variable as the float it is. The literal 0 in case 0 becomes 0.0f, whose bits are 0 as
@@ -17,8 +17,8 @@ extern f32 D_800F9B0C;
 extern s32 D_800F9B0C;
 #endif
 extern u16 D_800FABE6;
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s32 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s32 pickStanceAnimation(void *, s32, s32);
 #endif
 void func_800D427C(void *, s32, s32);
 void func_800A7240(void *, s32, s32, u64);
@@ -36,7 +36,7 @@ void func_800A2E68(void) {
     func_800D2B64(D_800EB408, 1.0f, 0, 2);
     switch (D_800EB408->step) {
     case 0:
-        func_800D427C(D_800EB408, (s16)func_800D4D44(D_800EB408, 2, 0), 3);
+        func_800D427C(D_800EB408, (s16)pickStanceAnimation(D_800EB408, 2, 0), 3);
         D_800EB408->stateTimer = 0;
         D_800EB408->step = D_800EB408->step + 1;
         return;
@@ -49,7 +49,7 @@ void func_800A2E68(void) {
         if (D_800FABE6 & 0x10) {
             if (func_800A93C0() == 0) return;
         }
-        func_800D427C(D_800EB408, (s16)func_800D4D44(D_800EB408, 1, D_800F9B0C), 3);
+        func_800D427C(D_800EB408, (s16)pickStanceAnimation(D_800EB408, 1, D_800F9B0C), 3);
         D_800EB408->stateTimer = 100;
         D_800EB408->step = D_800EB408->step + 1;
         return;

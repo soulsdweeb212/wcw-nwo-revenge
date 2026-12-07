@@ -13,7 +13,7 @@
  * Uses animFramesLeft, animFrame, flags, profile, the anim.hitStart/hitEnd
  * frame window and move.spiritOnFinish. */
 #ifdef TARGET_PC
-/* PC: D_800F9B0C is a float (the distance to the opponent), and func_800D4D44's third parameter is a float (on PC,
+/* PC: D_800F9B0C is a float (the distance to the opponent), and pickStanceAnimation's third parameter is a float (on PC,
  * port_decls.h declares it with its definition's types). The N64 code reads the float's bits as an s32 and passes
  * them in an integer register, where the N64 callee finds them. On PC an s32 would be converted by value into another
  * float, so the PC reads the variable as the float it is. */
@@ -24,8 +24,8 @@ extern s32 D_800F9B0C;
 extern s32 D_800FABD8;
 extern s8 D_800FADB8;
 extern s32 D_800E3F20[];
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s32 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s32 pickStanceAnimation(void *, s32, s32);
 #endif
 void func_800D427C(void *, s16, s32);
 void func_800D7E80(void *, s32);
@@ -71,7 +71,7 @@ void updateActionStateDC798(void)
             }
             else
             {
-                act = func_800D4D44(D_800FAF5C, 0, D_800F9B0C);
+                act = pickStanceAnimation(D_800FAF5C, 0, D_800F9B0C);
             }
             func_800D427C(D_800FAF5C, act, 2);
             func_800D7E80(D_800FAF5C, 0);

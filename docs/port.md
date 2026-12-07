@@ -172,8 +172,8 @@ way stops the PC build with "conflicting types" (clang says "redeclaration of 'X
 variable). A game file therefore hides its own declaration from the PC instead of writing a PC copy of it:
 
 ```
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s32 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s32 pickStanceAnimation(void *, s32, s32);
 #endif
 ```
 

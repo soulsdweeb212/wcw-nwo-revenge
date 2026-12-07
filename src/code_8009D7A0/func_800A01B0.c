@@ -41,8 +41,8 @@ void func_800D2B64(void *, f32, s32, s32);
 s32 func_800D36E8(f32, f32);
 void func_800D427C(void *, s16, s32);
 void func_800D4AD0(void *);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 and func_800D5438 */
-s32 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation and func_800D5438 */
+s32 pickStanceAnimation(void *, s32, s32);
 s32 func_800D5438(void *, s32);
 #endif
 #ifdef TARGET_PC
@@ -309,7 +309,7 @@ block:
             D_800FABD8 |= 4;
         }
         func_800D4AD0(D_800EB408);
-        func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 0xC, 0), 3);
+        func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 0xC, 0), 3);
         D_800EB408->step++;
         break;
     case 6:

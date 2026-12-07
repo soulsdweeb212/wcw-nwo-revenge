@@ -21,12 +21,12 @@ s32 func_8000DC50(s32,s32);
 #ifndef TARGET_PC /* on PC, port.h declares the loader functions */
 void func_80003684(void*,s32,void*);
 #endif
-void func_800BA770(s32,s32,s32);
+void setUpWrestlerRecord(s32,s32,s32);
 void func_800C2B8C(void*);
 void func_800E1920(void*,s32);
 void func_800D427C(void*,s16,s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(void*,s32,s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(void*,s32,s32);
 #endif
 f32 func_800D63F0(void*,void*,s32);
 #ifndef TARGET_PC /* on PC, port_decls.h declares func_800D37C0 */
@@ -77,7 +77,7 @@ void func_800C0354(void) {
     case 4: if((func_8000DC50(D_800FADB8,(s16)D_800FAF5C->nextCharacterId)<<16)==0) D_800FAF5C->step++; break;
     case 5:
         func_8000DB90(D_800FADB8,1);
-        if(D_8007E280&0x400) func_800BA770(D_800FADB8,(s16)D_800FAF5C->nextCharacterId,1);
+        if(D_8007E280&0x400) setUpWrestlerRecord(D_800FADB8,(s16)D_800FAF5C->nextCharacterId,1);
         D_800FAF5C->flags &= ~WR_FLAG_ZONE_MASK;
         if(D_800FAF5C->characterId==1) {
             D_800FAF5C->heading=0x800; D_800FAF5C->x=0; D_800FAF5C->z=0; D_800FAF5C->y=1500.0f; D_800FAF5C->flags|=WR_FLAG_IN_RING;
@@ -89,7 +89,7 @@ void func_800C0354(void) {
         func_800E1920(D_800FAF5C,6);
         if(D_800FAF5C->characterId==1) { func_800D427C(D_800FAF5C,0x10DD,0); D_800FAF5C->step=8; }
         else {
-            anim=func_800D4D44(D_800FAF5C,10,0); func_800D427C(D_800FAF5C,anim,0);
+            anim=pickStanceAnimation(D_800FAF5C,10,0); func_800D427C(D_800FAF5C,anim,0);
             speed=(f64)func_800D63F0(D_800FAF5C,0,2)*D_800E58C8;
 #ifdef TARGET_PC
             /* PC: port_decls.h declares func_800D37C0 as its definition does, with the heading as an s32; the cast
@@ -103,7 +103,7 @@ void func_800C0354(void) {
     case 6:
         D_800FAF5C->stateTimer++; if(D_800FAF5C->stateTimer==5) func_800C2B8C(D_800FAF5C);
         translateEntityXZ(D_800FAF5C,D_800FAF5C->moveDelta);
-        if(!(*(u16*)(D_8007EF30+0x170)&0x400)) { if(func_800D25D0(D_800FAF5C,4.0f)!=-1) { func_800D427C(D_800FAF5C,func_800D4D44(D_800FAF5C,11,0),3); D_800FAF5C->step++; break; } }
+        if(!(*(u16*)(D_8007EF30+0x170)&0x400)) { if(func_800D25D0(D_800FAF5C,4.0f)!=-1) { func_800D427C(D_800FAF5C,pickStanceAnimation(D_800FAF5C,11,0),3); D_800FAF5C->step++; break; } }
         if(func_800D2B64(D_800FAF5C,4.0f,0,0xFFFFE)) { D_800FAF5C->flags=(D_800FAF5C->flags&~WR_FLAG_ON_FLOOR)|0xC0ULL; func_800D427C(D_800FAF5C,0xE7D,3); D_800FAF5C->step++; } break;
     case 8:
         D_800FAF5C->stateTimer++; if(D_800FAF5C->stateTimer==5) func_800C2B8C(D_800FAF5C);

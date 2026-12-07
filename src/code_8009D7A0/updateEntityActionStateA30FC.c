@@ -19,10 +19,10 @@ void func_800B68A0(void *, void *, void *);
 s32 func_800D2B64(void *, f32, u16, s32);
 #endif
 void func_800D427C(void *, s32, s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(void *, s32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(void *, s32, f32);
 #endif
-#define DONE() func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 2, 0.0f), 3); func_800A6C48(D_800EB408, 0x40); D_800EB408->stateTimer = 100; D_800EB408->step = 1
+#define DONE() func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 2, 0.0f), 3); func_800A6C48(D_800EB408, 0x40); D_800EB408->stateTimer = 100; D_800EB408->step = 1
 
 void updateEntityActionStateA30FC(void) {
     s16 id;
@@ -30,18 +30,18 @@ void updateEntityActionStateA30FC(void) {
     case 0:
         if (D_800EB408->hitInfo & 0xE1) {
             if (D_800EB408->hitInfo & 0x10000000)
-                id = func_800D4D44(D_800EB408, 3, 0.0f);
+                id = pickStanceAnimation(D_800EB408, 3, 0.0f);
             if (D_800EB408->hitInfo & 0x20000000)
-                id = func_800D4D44(D_800EB408, 4, 0.0f);
+                id = pickStanceAnimation(D_800EB408, 4, 0.0f);
             if (D_800EB408->hitInfo & 0x40000000)
-                id = func_800D4D44(D_800EB408, 5, 0.0f);
+                id = pickStanceAnimation(D_800EB408, 5, 0.0f);
         } else {
             if (D_800EB408->hitInfo & 0x10000000)
-                id = func_800D4D44(D_800EB408, 6, 0.0f);
+                id = pickStanceAnimation(D_800EB408, 6, 0.0f);
             if (D_800EB408->hitInfo & 0x20000000)
-                id = func_800D4D44(D_800EB408, 7, 0.0f);
+                id = pickStanceAnimation(D_800EB408, 7, 0.0f);
             if (D_800EB408->hitInfo & 0x40000000)
-                id = func_800D4D44(D_800EB408, 8, 0.0f);
+                id = pickStanceAnimation(D_800EB408, 8, 0.0f);
         }
         func_800D427C(D_800EB408, id, 1);
         D_800EB408->step++;
@@ -55,7 +55,7 @@ void updateEntityActionStateA30FC(void) {
         }
         break;
     case 2:
-        func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 3, 0.0f), 1);
+        func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 3, 0.0f), 1);
         D_800EB408->step++;
         break;
     case 3:

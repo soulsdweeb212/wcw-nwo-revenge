@@ -8,8 +8,8 @@
 extern u16 D_800E3262[];
 
 void func_800D427C(void *, s16, s32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s32 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s32 pickStanceAnimation(void *, s32, s32);
 #endif
 
 void func_800A1D34(void)
@@ -27,7 +27,7 @@ void func_800A1D34(void)
         switch (idx) {
         case 0:
             if (D_800EB408->flags & 0x1000000000000ULL)
-                a3 = func_800D4D44(D_800EB408, 1, 0);
+                a3 = pickStanceAnimation(D_800EB408, 1, 0);
             else if (D_800EB408->flags & WR_FLAG_ON_APRON) {
 #ifdef TARGET_PC
                 /* PC: the wrestler as the Wrestler * the function takes (the N64's u8 * cast keeps the address). */

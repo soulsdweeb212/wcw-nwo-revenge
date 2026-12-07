@@ -8,7 +8,7 @@
 /* Two-state follow-up/victory handler for the active fighter (D_800EB408).
  * Step 0 re-issues the move (func_800D2B64) and sets pose 0xE7B. Step 1,
  * once the animation ends, releases the move and queues action 3,
- * then picks the win/taunt pose (0xE7B id 10 or 11 via func_800D4D44)
+ * then picks the win/taunt pose (0xE7B id 10 or 11 via pickStanceAnimation)
  * depending on D_800FABE6 bit 2, clearing flag 0x1000000 in the
  * first case. While moving it may face the nearest valid opponent
  * (func_800D26A0/func_800D2600). */
@@ -19,8 +19,8 @@ s32 func_800D2B64(void *, f32, u16, s32);
 void func_800D427C(void *, s16, s32);
 void func_800D4AD0(void *);
 void func_800D2600(void *, s32, f32);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(void *, s32, s32);
 #endif
 s8 func_800D26A0(void *, void *, s32);
 void func_800A65E8(void) {
@@ -38,11 +38,11 @@ void func_800A65E8(void) {
             func_800D4AD0(D_800EB408);
             func_800A6C48(D_800EB408, 3);
             if (D_800FABE6 & 4) {
-                func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 10, 0), 3);
+                func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 10, 0), 3);
                 D_800EB408->step = 2;
                 D_800EB408->flags &= ~0x1000000ULL;
             } else {
-                func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 11, 0), 3);
+                func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 11, 0), 3);
                 D_800EB408->step = 3;
             }
         }

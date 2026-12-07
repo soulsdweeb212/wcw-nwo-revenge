@@ -24,8 +24,8 @@ s8 func_800B71F8(void *, s32, s32);
 s8 func_800E1920(void *, s32);
 f32 func_800D63F0(void *, void *, s16);
 void func_800D37C0(s32, f32, void *);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(void *, s32, s32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(void *, s32, s32);
 #endif
 
 void func_800A67E8(void) {
@@ -60,7 +60,7 @@ void func_800A67E8(void) {
         }
         break;
     case 2:
-        func_800D427C(D_800EB408, func_800D4D44(D_800EB408, 0xA, 0), 1);
+        func_800D427C(D_800EB408, pickStanceAnimation(D_800EB408, 0xA, 0), 1);
         translateEntityXZ(D_800EB408, D_800EB408->moveDelta);
         if ((f64)D_800EB408->z < D_800E46E8) {
             func_8000DB90(D_800EB408->id, 1);

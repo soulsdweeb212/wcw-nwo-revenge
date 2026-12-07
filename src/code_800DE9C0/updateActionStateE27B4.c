@@ -21,8 +21,8 @@ extern f32 D_800F9B0C;
 extern s8 D_800FADB8, D_800F99A0[];
 extern u8 D_800F98E0[], D_800F98E1[];
 void func_800E212C(void *);
-#ifndef TARGET_PC /* on PC, port_decls.h declares func_800D4D44 */
-s16 func_800D4D44(void *, s32, f32);
+#ifndef TARGET_PC /* on PC, port_decls.h declares pickStanceAnimation */
+s16 pickStanceAnimation(void *, s32, f32);
 #endif
 void func_800D427C(void *, s32, s32);
 void func_800D7E80(void *, s32);
@@ -38,7 +38,7 @@ void updateActionStateE27B4(void) {
     case 0:
         D_800FAF5C->flags |= 0x1000000000ULL;
         func_800E212C(D_800FAF5C);
-        func_800D427C(D_800FAF5C, func_800D4D44(D_800FAF5C, 1, D_800F9B0C), 2);
+        func_800D427C(D_800FAF5C, pickStanceAnimation(D_800FAF5C, 1, D_800F9B0C), 2);
         func_800D7E80(D_800FAF5C, 0);
         D_800FAF5C->step++;
     case 1:
