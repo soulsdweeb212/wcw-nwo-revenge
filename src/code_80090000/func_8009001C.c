@@ -18,9 +18,10 @@ s32 func_800C51A0(void);
 s32 func_800C594C(void);
 extern s32 D_800D6D30;
 
-/* Main match loop: stops the current sound, runs the per-frame update chain
- * (audio, input, scene, entity actions) and blocks until the frame handler
- * D_800D6D30 reports a result, exiting when it goes positive. */
+/* Overlay 1's main loop (the menus, the intro and the walk-outs; the match is overlay 2): asks for no song, then
+ * sets overlay 1 up for the mode in D_80038A98 and runs one frame at a time (func_800C594C) until a frame returns
+ * non-zero into D_800D6D30. A negative result sets overlay 1 up again (a change of mode); a positive one leaves the
+ * loop, and the boot loop then loads the match. */
 void func_8009001C(void) {
     s32 v;
 
